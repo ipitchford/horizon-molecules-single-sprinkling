@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  OPENBLAS_NUM_THREADS: "1"
+jobs:
+  exact:
+    name: Manifest; eleven checks under python -O; output comparison; negative controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Install pinned packages
+        run: python3 -m pip install --quiet -r requirements.txt
+      - name: Run in a fresh copy (cwd = package root) and compare with the shipped outputs
+        run: |
+          set -e
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/out"; cp -R code data tools "$D/"; cd "$D"
+          python3 -I -c 'import sys, numpy, scipy, sympy; print(sys.version); print("numpy", numpy.__version__, "scipy", scipy.__version__, "sympy", sympy.__version__)'
+          for s in barton_coefficients schwarzschild_check curvature_rank independent_conformal_check independent_spherical_check check_thinning recheck_sphere schwarzschild_archive_refit; do
+            python3 -I -B -O code/$s.py > out/$s.txt
+          done
+          python3 -I -B -O code/first4_three.py > out/first4_three.json
+          python3 -I -B -O code/analyse_sphere.py flat data/sphere_R10.csv data/sphere_R14.csv data/sphere_R20.csv data/sphere_R28.csv data/sphere_R40.csv > out/sphere_flat.json
+          python3 -I -B -O code/analyse_sphere.py hyper data/hyper_R12.csv data/hyper_R16.csv data/hyper_R24.csv data/hyper_R32.csv > out/sphere_hyperboloid.json
+          for s in barton_coefficients curvature_rank independent_conformal_check independent_spherical_check check_thinning schwarzschild_archive_refit; do
+            grep -q "ALL CHECKS PASSED" out/$s.txt
+          done
+          grep -q "ALL EXACT CHECKS PASSED" out/schwarzschild_check.txt
+          # Byte-for-byte first; otherwise the declared policy in tools/compare_outputs.py (non-float tokens exact;
+          # floats within one unit in the last printed place or 1e-9 relative, absolute 1e-12 near zero; 1e-8 relative
+          # for the quadrature output first4_three.json). No interpreter or timing fields are printed.
+          fails=0
+          for f in barton_coefficients.txt schwarzschild_check.txt curvature_rank.txt independent_conformal_check.txt independent_spherical_check.txt check_thinning.txt recheck_sphere.txt schwarzschild_archive_refit.txt first4_three.json sphere_flat.json sphere_hyperboloid.json; do
+            python3 -I -B -O tools/compare_outputs.py "$GITHUB_WORKSPACE/results/$f" "out/$f" || fails=$((fails+1))
+          done
+          test "$fails" -eq 0
+          echo "all outputs match"
+      - name: Negative controls (each sabotaged copy must exit 1 under -O)
+        run: |
+          set -e
+          D="$RUNNER_TEMP/neg"; mkdir -p "$D"; cp code/barton_coefficients.py code/curvature_rank.py tools/compare_outputs.py results/curvature_rank.txt results/first4_three.json "$D/"; cd "$D"
+          sed -i 's/rows = {1: (sp.Rational(-21, 50), /rows = {1: (sp.Rational(-20, 50), /' barton_coefficients.py   # corrected n=1 K row
+          sed -i 's/det()==Q(307,11440000)/det()==Q(306,11440000)/' curvature_rank.py                                 # rank-three minor
+          for f in barton_coefficients.py curvature_rank.py; do ! cmp -s $f "$GITHUB_WORKSPACE/code/$f"; done
+          for f in barton_coefficients.py curvature_rank.py; do
+            if python3 -I -B -O $f > $f.out 2>&1; then echo "$f accepted a sabotaged constant"; exit 1; fi
+            grep -q "CHECK FAILED" $f.out; echo "$f: sabotage rejected"
+          done
+          sed 's#307/11440000#306/11440000#' curvature_rank.txt > rank_bad.txt
+          ! cmp -s rank_bad.txt curvature_rank.txt
+          if python3 -I -B -O compare_outputs.py curvature_rank.txt rank_bad.txt; then echo "comparator accepted a changed rational"; exit 1; fi
+          sed 's/0.6592548077973438/0.6592558077973438/' first4_three.json > first_bad.json
+          ! cmp -s first_bad.json first4_three.json
+          if python3 -I -B -O compare_outputs.py first4_three.json first_bad.json; then echo "comparator accepted a changed quadrature constant"; exit 1; fi
+          echo "negative controls fired"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"

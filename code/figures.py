@@ -1,0 +1,51 @@
+"""Reproduce the two manuscript figures. Coordinates in the causal diagram are schematic."""
+from pathlib import Path
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Polygon
+from math import gamma, sqrt, pi
+here = Path(__file__).resolve().parent.parent  # figures are written beside the manuscript
+fig, ax = plt.subplots(figsize=(6.9,2.8))
+ink, plum, sea, rust = '#252d32','#714567','#176c65','#9f5129'
+ax.add_patch(Polygon([(0,-1),(-1,0),(1,0)], color='#e7eceb'))
+ax.add_patch(Polygon([(-1,0),(0,0),(-.5,-.5)], color='#a4ccc1'))
+ax.plot([-1,0,1],[0,-1,0],color=ink,lw=1.4)
+ax.plot([-1.13,.12],[-1.13,.12],color=plum,lw=2)
+ax.plot([-1.42,1.52],[0,0],color=ink,lw=1.3)
+ax.scatter([0],[0],s=25,color=plum,zorder=4)
+ax.scatter([0,-.46],[-1,-.13],s=42,color=sea,edgecolors='white',zorder=5)
+ax.plot([0,-.46],[-1,-.13],color=sea,lw=1.1,ls='--')
+ax.annotate('near-side anchor',xy=(0,-1),xytext=(.30,-.98),color=ink,ha='left',va='center',arrowprops=dict(arrowstyle='-',color=ink,lw=.8))
+ax.annotate('one far-side successor',xy=(-.46,-.13),xytext=(-1.28,-.43),color=ink,ha='right',va='center',arrowprops=dict(arrowstyle='-',color=ink,lw=.8))
+ax.text(.19,-.46,'rest of cone\nempty',color=ink,ha='center',fontsize=10)
+ax.text(.1,.10,'cut $J$',color=plum,ha='left',fontsize=10)
+ax.text(1.50,.055,r'slice $\Sigma$',ha='right',color=ink)
+ax.text(-1.12,-1.02,'null horizon',rotation=38,ha='right',color=plum)
+ax.set(xlim=(-2.45,1.63),ylim=(-1.2,.20))
+ax.set_aspect('equal',adjustable='datalim')
+ax.axis('off')
+fig.tight_layout(pad=.1)
+fig.savefig(here/'molecule.pdf',bbox_inches='tight',pad_inches=.05)
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(6.3,2.7))
+new=-21*gamma(.75)/(200*(pi/3)**.75)*(-5*sqrt(2)/16)*4*sqrt(pi)
+ax.axvline(0,lw=.8,color='#a6a7a5',zorder=0)
+ax.scatter([-.0558],[3],marker='D',s=46,color=plum,zorder=3)
+ax.scatter([new],[2],marker='D',s=46,color=sea,zorder=3)
+ax.errorbar([.4],[1],xerr=[.2],marker='o',capsize=5,color=rust,lw=2,ms=7)
+ax.errorbar([.38471],[0],xerr=[.01226],marker='o',capsize=5,color=ink,lw=2,ms=6)
+ax.set_yticks([3,2,1,0],['From published constants','Corrected (this paper)','Published simulation fit','Refit, standard-error reading'])
+ax.set_xlabel('First curvature coefficient $c_1$ of the Schwarzschild link count')
+ax.set_xlim(-.16,.69); ax.set_ylim(-.55,3.56)
+ax.text(-.0558+.021,3,r'$-0.0558$',va='center',fontsize=10,color=plum)
+ax.text(new+.021,2,r'$+0.38945$',va='center',fontsize=10,color=sea)
+ax.text(.4+.215,1,r'$0.4\pm0.2$',va='center',fontsize=10,color=rust)
+ax.text(.38471+.03,0,r'$0.385\pm0.012$',va='center',fontsize=10,color=ink)
+ax.grid(axis='x',alpha=.19)
+for spine in ['top','left','right']: ax.spines[spine].set_visible(False)
+ax.tick_params(axis='y',length=0,pad=9)
+fig.tight_layout(pad=.7)
+fig.savefig(here/'schwarzschild.pdf',bbox_inches='tight',pad_inches=.05)
+plt.close(fig)

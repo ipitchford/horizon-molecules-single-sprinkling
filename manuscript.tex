@@ -1,0 +1,615 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Horizon area and curvature from one sprinkled causal set},pdfauthor={Anonymous}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\elig}{\mathcal E}
+\newcommand{\cX}{\mathcal X}\newcommand{\cY}{\mathcal Y}
+\title{Horizon area and curvature from one sprinkled causal set}
+\author{Anonymous}
+\date{December 2026\\[1mm]{\small DOI 10.5281/zenodo.24752581}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In causal set theory, spacetime is replaced by a random discrete set of events that keeps only their causal order. Barton and co-authors showed that counting certain small configurations straddling a horizon, called horizon molecules, measures the horizon's area \emph{on average}, and asked whether a single random realisation is enough. We prove that it is. For a regular spacelike cut of a causal horizon in spacetime dimension $d\ge3$, under localisation and global-control conditions stated in the paper, and given the causal set together with the labels saying on which side of the horizon and of the slice each event lies, the molecule counts estimate the area in mean square; their covariance obeys an area law with a positive-definite matrix of universal constants, and they have a joint Gaussian limit. In four dimensions the sampling noise has the same order as the first curvature correction, so the curvature contrast proposed by Barton et al.\ keeps a random error of the same size as its signal however fine the discreteness. A smoothed statistic computed from the same causal set, the average over random thinnings, recovers the integrated curvature consistently when the smoothing length shrinks slowly enough; for the two-count contrast of Barton et al.\ its variance is asymptotic to $0.659\,A/(\rho h^4)$ for area $A$, density $\rho$ and smoothing length $h$. In every dimension the first-order means determine exactly two combinations of the three curvature scalars. We also find that the published first-order constants omit the change of tangential area along the normals to the cut. Restoring it multiplies the null-expansion coefficient by seven and changes the extrinsic-curvature coefficients. On the Schwarzschild slice studied by Hom\v{s}ak and Veroni the corrected link coefficient is $+0.38945$, against their simulation fit $+0.4\pm0.2$ and the value $-0.0558$ obtained from the published constants. New direct simulations at an expanding null sphere agree with the corrected constants and exclude the published ones.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+This section explains the problem, what was known, what this paper adds and how the paper is organised.
+
+\paragraph{The problem.}
+Causal set theory models spacetime at the smallest scales as a locally finite set of events with a partial order, ``$x$ can influence $y$'' \cite{surya}. A smooth spacetime is recovered by \emph{sprinkling}: events are drawn by a Poisson process of density $\rho$ in spacetime volume and only their causal order is kept. The discreteness length is $\ell=\rho^{-1/d}$ in spacetime dimension $d$. A central test of the approach is whether geometric quantities, and in particular the area of a black-hole horizon, can be read off from the order. If each element of area $\ell^{d-2}$ carried a fixed amount of entropy, the area law for black-hole entropy would have a counting interpretation.
+
+Dou and Sorkin \cite{dousorkin} proposed counting causal links that cross a horizon. Barton, Counsell, Dowker, Gould, Taylor and Jubb \cite{barton} refined the proposal into \emph{horizon molecules}. Fix a causal horizon and a spacelike hypersurface $\Sigma$ (a ``slice''); they meet in a codimension-two surface $J$, the \emph{cut}, whose $(d-2)$-volume we call its area $A$. An \emph{$n$-molecule} is an event outside the horizon and below $\Sigma$ whose causal future below $\Sigma$ contains exactly $n$ sprinkled events, all inside the horizon. Barton et al.\ proved, under localisation assumptions, that the expected number $\E H_n$ of $n$-molecules is $a_n A/\ell^{d-2}$ to leading order, with explicit constants $a_n$; for example $a_1=\sqrt3/10$ in four dimensions. They also computed the first correction, of relative order $\ell$, as a linear combination of three curvature scalars of the cut, and proposed a difference of two counts as a causal-set measure of that curvature.
+
+\paragraph{Why one realisation matters.}
+A correct mean says nothing about a single causal set. Nature, on this view, provides one causal set, not an ensemble. Barton et al.\ asked explicitly, in their Section~6.1, whether the count from one sprinkling is close to the area, and left it open. Molecules can share events, so their counts are correlated, and the curvature correction is smaller than the area term by a factor $\ell/\sqrt A$; whether that smaller signal survives the sampling noise is a separate question. Hom\v{s}ak and Veroni \cite{homsak} simulated sprinklings of Schwarzschild spacetime and measured the link count and its spread. Their fitted curvature coefficient had the opposite sign to the value computed from the published constants.
+
+\paragraph{What was known.}
+The mean area law and the first-order constants are due to Barton et al.\ \cite{barton}; the link-counting idea to Dou and Sorkin \cite{dousorkin} (see also Marr \cite{marr} and the review by Dou \cite{dou2023}). Hom\v{s}ak and Veroni \cite{homsak} reported the first simulations in Schwarzschild spacetime, and noted an earlier unpublished discrepancy for a dynamical horizon. Machet and Wang \cite{machet} showed that the mean can acquire nonlocal contributions when the slice has a null segment. For a codimension-one boundary count, Buck, Dowker, Jubb and Surya \cite{buck} gave a scaling argument, supported by simulations, that the fluctuations of a boundary-term estimator decay only above three dimensions. Moradi, Yazdi and Zilh\~ao \cite{moradi} developed tools for fluctuations and correlations of other causal-set quantities. In stochastic geometry, surface-order laws of large numbers and central limit theorems are known for stabilising functionals near a hypersurface \cite{yukich,lsy}; the Poisson Fock-space calculus of Last and Penrose \cite{last} gives exact variance identities. No variance theorem for horizon-molecule counts, and no curvature estimator that is consistent on one realisation, was known to us.
+
+\paragraph{What is new.}
+\begin{enumerate}
+\item \emph{One labelled realisation suffices for the area} (Theorem~\ref{th:raw}). For a regular spacelike cut in $d\ge3$, under the localisation and global-control hypotheses (H1)--(H2) of Section~\ref{sec:setup}, the counts $H_n$ estimate the area in mean square. Their covariance is $A\ell^{-(d-2)}$ times a universal positive-definite matrix $S$, and they are jointly Gaussian in the limit. In $d=4$ the standard deviation of the area estimate from $H_1$ is about $2.60\,\ell\sqrt A$. The data used are the causal order together with the labels saying which side of the horizon and of the slice each event lies on.
+\item \emph{The raw curvature contrast fails in four dimensions, and a smoothed statistic succeeds} (Proposition~\ref{prop:rawcurv}, Theorem~\ref{th:thin}). The noise of any count contrast that cancels the area is of the same order as the curvature signal when $d=4$. Averaging the counts over all random thinnings of the causal set, which can be computed exactly from the order, gives a statistic whose variance at smoothing length $h$ is asymptotic to $B_wA/(\rho h^4)$, with $B_w\approx0.659$ for the two-count contrast. It recovers the integrated curvature consistently when $h\to0$ and $\rho h^4\to\infty$.
+\item \emph{Exactly two curvature combinations are measurable} (Theorems~\ref{th:jets} and~\ref{th:rank}). In every dimension $d\ge3$, the first-order means of all the counts determine two integrated combinations of the three curvature scalars of the cut, and miss one direction, which is realised by explicit geometries.
+\item \emph{A correction to the published first-order constants} (Section~\ref{sec:correction}). The local integral of Barton et al.\ omits the change of tangential area along the normals to the cut. Restoring it multiplies their null-expansion coefficient by seven and changes their coefficients of the two extrinsic-curvature scalars; only the total coefficient of $K_{11}$ is unchanged. We locate the step, tabulate corrected values, and reproduce every published constant when the omitted factor is removed.
+\item \emph{Evidence} (Sections~\ref{sec:num} and~\ref{sec:bh}). New direct Poisson simulations at an expanding null sphere exclude the published constants by many standard errors; they agree closely with the corrected constants on a flat slice, and to within a few per cent, with some tension in the higher counts, on a curved slice. On the Schwarzschild slice of Hom\v{s}ak and Veroni the corrected link coefficient is $+0.38945$, consistent with their fitted $+0.4\pm0.2$.
+\end{enumerate}
+
+\paragraph{Roadmap.}
+Section~\ref{sec:setup} fixes the geometry, the observable and the hypotheses. Section~\ref{sec:raw} proves the fluctuation theorem. Section~\ref{sec:curv} explains why curvature needs a second length scale and analyses the thinned statistic. Section~\ref{sec:jets} identifies which curvature combinations the means measure in four dimensions; Appendix~\ref{sec:rank} does this in every dimension. Section~\ref{sec:correction} derives the correction to the published constants. Section~\ref{sec:num} reports numerical checks, including the new simulations, and Section~\ref{sec:bh} the Schwarzschild comparison. Section~\ref{sec:scope} states the scope. Appendix~\ref{sec:repro} lists the code and data.
+
+\section{Set-up, observable and hypotheses}\label{sec:setup}
+This section defines the counts, states the hypotheses used throughout, and fixes notation.
+
+\paragraph{Geometry and notation.}
+The spacetime dimension is $d$, the cut dimension is $m=d-2$, and $\ell=\rho^{-1/d}$. The metric signature is $(-,+,\ldots,+)$. The horizon is a null hypersurface separating a past set $M_-$, the \emph{near side} (outside a black hole), from a future set $M_+$, the \emph{far side}. For an event $x$ on the near side and below $\Sigma$ put
+\[
+ C_x=I^+(x)\cap I^-(\Sigma),\qquad P_x=C_x\cap M_+,\qquad V_x=|C_x|,\quad v_x=|P_x|,
+\]
+where $|\cdot|$ denotes spacetime volume. Thus $C_x$ is the future cone of $x$ capped by the slice and $P_x$ its far-side part. Write $\elig$ for the set of near-side events with $v_x>0$ (the \emph{eligible anchors}), subject to any stated observation restriction.
+
+\paragraph{The counts.}
+For $n\ge1$, $H_n$ is the number of sprinkled anchors $x$ whose capped cone $C_x$ contains exactly $n$ sprinkled events, all of them in $P_x$; this is the number of Barton $n$-molecules \cite{barton}. Write $H=(H_1,\ldots,H_N)$ for the vector of the first $N$ counts. An anchor contributes to at most one $H_n$. The order among the $n$ successors is not constrained. Events on null boundaries have probability zero. The counts use the causal order together with two labels per event: its side of the horizon and its side of the slice. The metric enters only through the probability law of the sprinkling. Figure~\ref{fig:molecule} shows a one-molecule.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=.78\linewidth]{molecule.pdf}
+\caption{A one-molecule in a section through time and the normal to the cut. Time increases upwards. The triangle is the future of the anchor up to the slice. It contains one sprinkled successor, in its far-side portion, and is otherwise empty; events outside the cone do not affect this anchor. Directions along the cut are suppressed.}\label{fig:molecule}
+\end{figure}
+
+\paragraph{Hypotheses.}
+We use a compact, smooth cut $J$ without boundary and of positive area, a smooth spacelike slice $\Sigma$, and a smooth null hypersurface transverse to $\Sigma$ near $J$. Let $s>0$ denote Gaussian depth below $\Sigma$, $a$ signed normal distance to $J$ within the slices of constant depth, and $y$ local coordinates on $J$.
+\begin{itemize}
+\item[(H1)] \emph{Regular collar.} There are $\tau,c,C>0$ such that every eligible anchor of depth $0<s<\tau$ has $|a|\le Cs$; its complete capped cone stays in a coordinate neighbourhood of the cut, reaches tangential distance at most $Cs$ from the anchor's projection to $J$, and has $cs^d\le V_x\le Cs^d$. The volume density with respect to $\dd A(y)\dd a\dd s$ tends to one at $J$. In an orthonormal frame at each point of $J$, dilating all offsets by a common factor converges on bounded sets to the Minkowski tangent configuration (a null hyperplane, a spacelike hyperplane and their cones), with indicator convergence off boundaries.
+\item[(H2)] \emph{Global control}, one of:
+ (a) anchors are restricted to the depth slab $s<\tau$ and scored against their complete cones;
+ (b) the eligible anchors of depth at least $\tau$, and the union of their cones, have finite volume, and $\inf V_x>0$ there;
+ (c) flat window: the horizon is the null hyperplane in Minkowski space, anchors project into a bounded Lipschitz window $W\subset\mathbb R^m$ on the cut, the full past is used and cones are unrestricted; then $A=|W|$.
+\end{itemize}
+In case (c) we use an orthonormal frame $(t,a,y)$ in which the slice is $t=0$, the horizon is $t=a$ and the far side is $a<t$. At depth $s$ the eligible normals are $-s<a<s$, and $V_x=\kappa_d s^d$ with $\kappa_d=|B^{d-1}(1)|/d$.
+
+\begin{remark}[Checking (H1)]
+A smooth metric on a compact spacelike collar bounds coordinate light speeds above and below in local orthonormal frames, so inner and outer Euclidean balls on intermediate slices bound the cone volumes. Smooth transversality makes the horizon a graph of bounded slope, which bounds the normal and tangential reach. Rescaled inner and outer light cones with slopes tending to one give the tangent convergence. The requirement on the \emph{complete} cone excludes causal curves that leave the neighbourhood and return; it holds in a sufficiently short, causally controlled Gaussian slab but does not follow from pointwise smoothness alone. This remark sketches why (H1) holds in such slabs; we do not give a full proof. For a regular spherical cut of the Schwarzschild horizon, in horizon-penetrating coordinates and with anchors restricted to a short slab (case (a)), the conditions are those of a smooth compact collar. Case (b) does not apply to the full Schwarzschild exterior, whose past has infinite volume; there the contribution of deep anchors is exponentially small only under the additional assumption discussed by Barton et al.\ \cite[Sec.~4.2]{barton}.
+\end{remark}
+
+\paragraph{Dictionary.}
+Barton et al.\ \cite{barton} and Hom\v{s}ak and Veroni \cite{homsak} write their curvature scalars as $K$ (trace of the extrinsic curvature of $\Sigma$), $K_{11}$ or $K_m$ (its component along the normal to $J$ within $\Sigma$) and $\theta$ (the null expansion with the normalisation $k\cdot n=-1/\sqrt2$). We use $K_{11}$, $K_\parallel=K-K_{11}$ and $\Theta=\sqrt2\,\theta$; Section~\ref{sec:jets} gives the definitions.
+
+\section{Fluctuations of the area counts}\label{sec:raw}
+This section proves that one labelled sprinkling determines the area and computes the joint limit law of the counts.
+
+\begin{theorem}\label{th:raw}
+Let $d\ge3$ and fix $N$. Assume (H1) and (H2). There are constants $a_n>0$ and a positive-definite matrix $S=(S_{ij})_{1\le i,j\le N}$, depending only on $d$ and the indices, such that, as $\ell\to0$,
+\[
+ \ell^m\E H_n\to A a_n,\qquad
+ \ell^m\Cov(H_i,H_j)\to A S_{ij},\qquad
+ \ell^{m/2}(H-\E H)\ \Longrightarrow\ \mathcal N_N(0,A S).
+\]
+In particular $\widehat A_n=\ell^m H_n/a_n\to A$ in mean square, and its standard deviation is asymptotic to $\sqrt{S_{nn}A}\,\ell^{m/2}/a_n$.
+\end{theorem}
+The proof occupies the rest of this section and is split into four lemmas: exact formulas, the tangent limit, positivity, and the Gaussian limit.
+
+\begin{lemma}[Exact mean and covariance]\label{lem:mecke}
+Write $\nu_x=\rho V_x$, $\nu^+_x=\rho v_x$ and $p_n(x)=e^{-\nu_x}(\nu^+_x)^n/n!$. Then $\E H_n=\rho\int_\elig p_n(x)\dd V(x)$ and
+\begin{equation}\label{eq:cov}
+ \Cov(H_i,H_j)=\delta_{ij}\E H_i+\rho^2\int_{\elig^2}\Psi_{ij}(x,x')\dd V(x)\dd V(x'),
+ \qquad \Psi_{ij}=q_{ij}-p_i(x)p_j(x'),
+\end{equation}
+where $q_{ij}(x,x')=0$ if $x,x'$ are causally related, and otherwise, with $c_{xx'}=\rho|P_x\cap P_{x'}|$ and $U_{xx'}=\rho|C_x\cup C_{x'}|$,
+\[
+ q_{ij}=e^{-U_{xx'}}\sum_{k=0}^{\min(i,j)}
+ \frac{(\nu^+_x-c_{xx'})^{i-k}(\nu^+_{x'}-c_{xx'})^{j-k}c_{xx'}^{k}}
+ {(i-k)!(j-k)!k!}.
+\]
+\end{lemma}
+\begin{proof}
+Use the one- and two-point Mecke (Slivnyak) formulas: insert points at the given locations and keep the rest of the Poisson process. For one anchor, $x$ scores in $H_n$ exactly when $P_x$ holds $n$ points and $C_x\setminus P_x$ none, which has probability $p_n(x)$. If two anchors are causally related, the later one lies in the cone of the earlier, on the near side, and so prevents it from scoring: $q_{ij}=0$. Otherwise $P_x\cap C_{x'}=P_x\cap P_{x'}$, because the far side does not meet $C_{x'}\setminus P_{x'}$. The union $C_x\cup C_{x'}$ therefore splits into the exclusive allowed regions $P_x\setminus P_{x'}$ and $P_{x'}\setminus P_x$, the shared allowed region $P_x\cap P_{x'}$, and a prohibited remainder. Their Poisson counts are independent, and summing over the number $k$ of points in the shared region gives $q_{ij}$. The diagonal term comes from the same anchor counted twice.
+\end{proof}
+
+\begin{lemma}[Tangent limit]\label{lem:tangent}
+Let $\mathcal D=\{(s,a):s>0,\ -s<a<s\}$, $x=(-s,a,0)$ and $x'=(-s',a',z)$ with $z\in\mathbb R^m$, in the unit-density flat model. Then
+\begin{equation}\label{eq:tangent}
+ a_n=\int_{\mathcal D} p_n(x)\dd s\dd a, \qquad
+ S_{ij}=\delta_{ij}a_i+
+ \int_{\mathcal D^2}\int_{\mathbb R^m}\Psi_{ij}(x,x')\dd z\dd s\dd a\dd s'\dd a',
+\end{equation}
+the integrals converge absolutely, and $\ell^m\E H_n\to Aa_n$, $\ell^m\Cov(H_i,H_j)\to AS_{ij}$.
+\end{lemma}
+\begin{proof}
+For incomparable anchors $q_{ij}$ is at most the smaller of the two one-anchor probabilities, and for all pairs $|\Psi_{ij}|\le C\exp[-c\max(s,s')^d]$ after absorbing polynomial factors. When the cones are disjoint and the anchors incomparable, $\Psi_{ij}=0$; in particular $\Psi_{ij}=0$ for $|z|>s+s'$. This gives absolute convergence.
+
+For a curved cut, project each anchor to its nearest point of $J$. In \eqref{eq:cov} keep the projection of the first anchor as a base point on $J$, and rescale the four normal variables and the tangential displacement of the second anchor by $\ell$. The factor $\rho^2\ell^{4+m}$ equals $\ell^{-m}$. On bounded rescaled sets the cap indicators, their intersection volumes and the comparability indicators converge almost everywhere by (H1); pairs at null separation have measure zero. At rescaled depths $s,s'$ the normal widths are $O(s)$ and $O(s')$ and the tangential displacements have rescaled volume $O((s+s')^m)$, so
+\[
+ C ss'(s+s')^m e^{-c\max(s,s')^d}
+\]
+is an integrable majorant after integrating the normal widths and the displacement. Compactness gives uniform constants, and dominated convergence gives the covariance limit. Under (H2a) there are no deep anchors. Under (H2b) a deep anchor contributes at most $C\exp[-c\rho(V_x+V_{x'})]$, because the union of two cones has at least half the sum of their volumes and the product of marginals obeys the same bound; the deep region has finite volume and a positive volume gap, so these terms are exponentially small in $\rho$. Under (H2c) the majorant holds at all depths, and the window indicator at the second projection converges to that at the first almost everywhere. The mean is the same argument with two normal variables. The unit-density cap has positive far-side volume on an open set, so $a_n>0$.
+\end{proof}
+
+\begin{lemma}[Positivity]\label{lem:pos}
+For every nonzero $w\in\mathbb R^N$, $w^\top Sw>0$.
+\end{lemma}
+\begin{proof}
+Put $F=\sum w_nH_n$ and $P_w(v)=\sum w_n v^n/n!$, a nonzero polynomial of degree $k\ge1$. In the unit-density flat model count anchors projecting into $W_L=[0,L]^m$. Inserting a near-side eligible point $x=(-s,\alpha s,y)$, $y\in W_L$, changes $F$ in expectation by
+\[
+ e^{-\kappa_d s^d} P_w(v_x)-
+ \int_{x'\in \elig,\,x'\prec x,\ y'\in W_L} e^{-\kappa_d(s')^d} P_w(v_{x'})\dd V(x').
+\]
+The inserted point may itself score, and it destroys any molecule of which it becomes a near-side successor. Take $\alpha$ in a compact subinterval of $(-1,1)$; there $v_x/s^d$ is continuous and bounded away from zero, so the first term has magnitude at least $cs^{dk}e^{-\kappa_d s^d}$ for large $s$. An anchor $x'\prec x$ at depth $s+\sigma$ lies in a spatial region of volume at most $C\sigma^{d-1}$. For $s\ge1$ the integral is therefore at most
+\[
+ C s^{dk}e^{-\kappa_d s^d}
+ \int_0^\infty \sigma^{d-1}(1+\sigma)^{dk}e^{-d\kappa_d s^{d-1}\sigma}\dd\sigma
+ =O\!\left(s^{-d(d-1)}s^{dk}e^{-\kappa_d s^d}\right).
+\]
+Fix one sufficiently large depth and a small interval about it. On the resulting band of normal positions the expected change has a fixed sign and is bounded away from zero uniformly in $L$ and $y$. Let $N_{\rm b}$ count the Poisson points in the band over $W_L$, and write $D_xF$ for the change in $F$ when a point is added at $x$. The Mecke formula gives $\Cov(F,N_{\rm b})=\int_{\rm band}\E[D_xF]\dd x$, of order $L^m$, while $\Var N_{\rm b}$ is the band volume, also of order $L^m$. By Cauchy--Schwarz, $\Var F\ge cL^m$. Dividing by $L^m$ and using Lemma~\ref{lem:tangent} gives $w^\top Sw>0$.
+\end{proof}
+
+\begin{lemma}[Gaussian limit]\label{lem:clt}
+$\ell^{m/2}(H-\E H)\Rightarrow\mathcal N_N(0,AS)$.
+\end{lemma}
+\begin{proof}
+Fix reference units for lengths and a weight vector $w$. Truncate anchor depth at $\ell R_\ell$ with $R_\ell=(c_\star\log(1/\ell))^{1/d}$. The uncentred second moment of the omitted part of $F=\sum w_nH_n$ has a one-anchor term bounded by $C\ell^{-m}e^{-cR_\ell^d}$ and a two-anchor term bounded by $(C\ell^{-m}e^{-cR_\ell^d})^2$, plus an exponentially small deep term: the probability bounds are $Ce^{-cs^d}$ and $Ce^{-c(s^d+s'^d)}$ in rescaled depths, each normal width contributes at most a constant times its depth, and both tangential projections may be integrated over the whole cut. Since $e^{-cR_\ell^d}=\ell^{cc_\star}$, a fixed large $c_\star$ makes the omitted part $o(\ell^{-m/2})$ in $L^2$, negligible against the standard deviation.
+
+Partition the cut using a maximal $\ell$-separated net and its Voronoi cells (grid cells for a flat window). There are $O(\ell^{-m})$ cells, each of diameter $O(\ell)$ and area $O(\ell^m)$. A cell's truncated score uses only points projecting within $C\ell(R_\ell+1)$ of it, so the dependency graph joining cells at that separation has maximum degree $O((R_\ell+1)^m)$. The absolute score of a cell is at most $\max|w_n|$ times a Poisson count of mean $O((R_\ell+1)^2)$, from the depth and the normal width; its $r$th moment is bounded by a polynomial in $R_\ell+1$ for each fixed $r$.
+
+In the $r$th cumulant of the sum only connected ordered tuples of cells contribute. Each mixed cumulant is a finite sum of products of moments, bounded by H\"older's inequality. Counting connected tuples along a spanning tree gives at most $C_r\ell^{-m}(1+R_\ell)^{m(r-1)}$ terms. After division by the $r$th power of the standard deviation, which is of order $\ell^{-m/2}$ by Lemmas~\ref{lem:tangent} and~\ref{lem:pos}, the bound is $O(\ell^{m(r/2-1)}\operatorname{poly}_r(R_\ell))$, which vanishes for $r\ge3$. Vanishing higher cumulants imply normal convergence \cite[Theorem~1]{janson}; this is the cumulant method for sums with a dependency graph \cite[Theorem~2 and Lemma~4]{janson}. The $L^2$ truncation and the Cram\'er--Wold device complete the proof.
+\end{proof}
+Lemmas~\ref{lem:mecke}--\ref{lem:clt} prove Theorem~\ref{th:raw}.
+
+\begin{remark}[Two dimensions]
+In $d=2$ the cut is a point and there is no direction along which independent contributions accumulate; dilation leaves the law of the count unchanged. Here $a_1=1/3$ \cite{barton}, the nominal estimate $3H_1$ takes values in $\{0,3,6,\ldots\}$ for a cut of ``area'' one, and $\Pr(H_1=0)\ge2/3$ by Markov's inequality. Positive cut dimension is what makes one realisation sufficient.
+\end{remark}
+
+\section{Curvature needs a second length scale}\label{sec:curv}
+This section shows that, in four dimensions, no fixed contrast of the counts measures curvature on one realisation, and constructs a smoothed statistic that does.
+
+\paragraph{The first-order expansion.}
+Suppose the geometry admits the expansion, at density $h^{-d}$,
+\begin{equation}\label{eq:meanexp}
+ h^m \E H_n=a_n A+h\, C_n+O(h^2).
+\end{equation}
+Barton et al.\ describe $C_n$ as an integral over $J$ of a linear combination of three curvature scalars. Section~\ref{sec:jets} and Appendix~\ref{sec:rank} prove \eqref{eq:meanexp} under stronger smoothness assumptions and compute $C_n$; Theorem~\ref{th:raw} needs only the tangent limit. For weights $w$ put $C_w=\sum w_nC_n$.
+
+\begin{proposition}\label{prop:rawcurv}
+Let $w\ne0$ satisfy $\sum w_na_n=0$, so that the area cancels, and put $T_\ell=\ell^{m-1}\sum w_nH_n$. Then $\E T_\ell=C_w+O(\ell)$ and
+\begin{equation}\label{eq:rawcurv}
+ \Var T_\ell\sim A\,(w^\top S w)\,\ell^{d-4}.
+\end{equation}
+Hence $T_\ell\to C_w$ in mean square if $d\ge5$; if $d=4$, $T_\ell$ converges in law to a Gaussian with mean $C_w$ and positive variance $Aw^\top Sw$; if $d=3$, the probability that $T_\ell$ lies in any fixed bounded interval tends to zero.
+\end{proposition}
+\begin{proof}
+The mean follows from \eqref{eq:meanexp}. Theorem~\ref{th:raw} gives $\Var\sum w_nH_n\sim Aw^\top Sw\,\ell^{-m}$, and $\ell^{2(m-1)}\ell^{-m}=\ell^{d-4}$. Lemma~\ref{lem:pos} gives $w^\top Sw>0$, and the Gaussian limit gives the three cases.
+\end{proof}
+For the contrast $w=(1/a_1,-1/a_2)$ proposed by Barton et al.\ \cite[Eq.~(6.8)]{barton}, $w^\top Sw\approx17.52$ in $d=4$ (Section~\ref{sec:num}). The molecules share events, but their correlation does not cancel this noise.
+
+\paragraph{A smoothed statistic for one causal set.}
+For an anchor $x$ let $N(x)$ be the number of sprinkled events in its capped cone and $N_+(x)$ the number on the far side. For $0<p\le1$ define
+\begin{equation}\label{eq:thincount}
+ U_n(p)=\sum_{x}
+     p^{n+1}\binom{N_+(x)}{n}(1-p)^{N(x)-n},
+\end{equation}
+summing over sprinkled near-side anchors below the slice with the same restriction as for $H_n$; terms with $N_+(x)<n$ vanish. If every event is retained independently with probability $p$, the summand is the conditional probability, given the causal set, that the anchor survives and exactly $n$ of its far-side successors and none of its other successors survive. So $U_n(p)$ is the conditional mean of the thinned count, evaluated from the order and the labels without drawing any random subset. The thinned process is a Poisson sprinkling of density $\lambda=p\rho$, so $\E U_n(p)$ equals $\E H_n$ at density $\lambda$. Put $h=\lambda^{-1/d}$, the smoothing length. This is a second length scale in the spirit of the nonlocal operators of Sorkin \cite{sorkinloc} and Benincasa and Dowker \cite{bd}. For a functional $G$ of a configuration $\eta$ write $D_zG(\eta)=G(\eta+\delta_z)-G(\eta)$ for the change when a point $z$ is added, $\eta_\lambda$ for a sprinkling of density $\lambda$, and, for $F=\sum_n w_nH_n$,
+\[
+ \mathcal V_j(\lambda)=\frac{1}{j!}\int\big(\E D_{z_1}\cdots D_{z_j}F(\eta_\lambda)\big)^2\prod_{i=1}^j\lambda\dd V_{z_i},\qquad j\ge1,
+\]
+the variance contributions of the Poisson chaos decomposition of $F$ at density $\lambda$ \cite{last}; their sum is $\Var_\lambda F$.
+
+\begin{theorem}\label{th:thin}
+Assume (H1) and (H2), fix a nonzero weight vector $w$ and let $U_{p,\rho}=\sum_nw_nU_n(p)$. If $h\to0$ and $p\to0$, there is a constant $B_w>0$, depending only on $d$ and $w$, such that
+\begin{align}
+ \Var(U_{p,\rho})&=p\, h^{-m}\{A B_w+o(1)\},\label{eq:thinsharp}\\
+ \frac{U_{p,\rho}-\E U_{p,\rho}}{(p\,h^{-m}A B_w)^{1/2}}
+ &\ \Longrightarrow\ \mathcal N(0,1).\label{eq:thinclt}
+\end{align}
+In particular the smoothed curvature contrast $h^{m-1}U_{p,\rho}$ has variance asymptotic to $AB_w/(\rho h^4)$. The constant $B_w$ is given by \eqref{eq:firstlimit} below; $B_w\approx0.659255$ for $d=4$ and $w=(1/a_1,-1/a_2)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:twosided}
+For every $p\in(0,1]$, $p\,\mathcal V_1(\lambda)\le\Var(U_{p,\rho})\le p\Var_\lambda(F)$, where $F=\sum w_nH_n$ and $\Var_\lambda$ is the variance at density $\lambda$.
+\end{corollary}
+The upper bound is what one random thinning would give; averaging over all thinnings does better. In $d=4$, for the two-count contrast, the variance of the smoothed contrast is asymptotically $pAB_w$ with $B_w\approx0.659$, about $1/27$ of the upper bound $pAw^\top Sw$ ($w^\top Sw\approx17.52$), and about $1/(27p)$ of the variance of the raw contrast computed on a single random thinning. Proposition~\ref{prop:chaos} below proves Theorem~\ref{th:thin} and Corollary~\ref{cor:twosided}.
+
+\paragraph{Consistency and rate.}
+By \eqref{eq:meanexp} at density $\lambda$, $\E h^{m-1}U_{p,\rho}=C_w+O(h)$ when $\sum w_na_n=0$. Together with Theorem~\ref{th:thin}, $h^{m-1}U_{p,\rho}\to C_w$ in mean square whenever $h\to0$ and $\rho h^4\to\infty$ in fixed units: for $d\le4$ the second condition forces $p\to0$ and Theorem~\ref{th:thin} applies, while for $d\ge5$ the upper bound of Corollary~\ref{cor:twosided} suffices. In particular the physical dimension $d=4$ admits consistent recovery of the integrated curvature from one labelled realisation. For a fixed reference length $L_0$ put $Q=\rho L_0^d$. The choice $h=L_0Q^{-1/6}$ balances the squared bias bound against the variance and gives mean squared error $O(Q^{-1/3})$ for fixed geometry and $3\le d<6$; this is an achievable rate, not a proven optimum. In $d=4$, $h=L_0Q^{-\vartheta}$ with $1/6<\vartheta<1/4$ makes the $O(h)$ bias smaller than the standard deviation, which still tends to zero, and \eqref{eq:thinclt} then permits confidence statements centred at $C_w$.
+
+\paragraph{The response to inserting a point.}
+We now prove Theorem~\ref{th:thin}. The expected change of $F$ when a point $z$ is added is
+\begin{equation}\label{eq:insertthin}
+ g_h(z)=\E D_z F(\eta_\lambda)
+ = \mathbf 1_\elig(z)e^{-\lambda V_z}P_w(\lambda v_z)
+ +\lambda\int_\elig e^{-\lambda V_x}
+ \big\{\mathbf 1_{P_x}(z) P_w'(\lambda v_x)
+             -\mathbf 1_{C_x}(z) P_w(\lambda v_x)\big\}\dd V_x .
+\end{equation}
+The first term counts the inserted point as a possible anchor. In the integral, a point in $P_x$ adds one far-side successor to $x$, and a point anywhere in $C_x$ removes the former score of $x$; integrating these changes with the one-point Mecke formula gives \eqref{eq:insertthin}.
+
+Let $g_w(u)$ denote the right-hand side of \eqref{eq:insertthin} in the unit-density tangent geometry, at zero tangential coordinate and normal coordinates $u=(t,a)$ below the slice. Then
+\begin{equation}\label{eq:firstlimit}
+ B_w=\int g_w(u)^2\dd^2u,\qquad
+ h^m\lambda\int g_h(z)^2\dd V_z\ \longrightarrow\ A B_w.
+\end{equation}
+For the domination, write $s$ for anchor depth and $r$ for the distance of the inserted point from the cut in an auxiliary smooth Riemannian metric. In a fixed collar the contribution of an anchor $x$ to the integral in \eqref{eq:insertthin} is at most $C\exp[-c(s/h)^d]$ before the intensity factor, the polynomials $P_w,P_w'$ being absorbed by decreasing $c$. An anchor that influences $z$ has $s\ge cr$, its projection lies within $Cs$ of that of $z$, and the normal width of eligible anchors at depth $s$ is $O(s)$. The integral is therefore at most
+\[
+ C h^{-d}\int_{cr}^{\infty}s^{m+1}e^{-c(s/h)^d}\dd s
+ \ \le\ C' e^{-c'(r/h)^d},
+\]
+and the own-anchor term obeys the same bound. Under (H2b) the deep region contributes $O((1+\lambda)^Ke^{-c\lambda})$ for a fixed $K$, because deep caps have a volume gap; under (H2c) one may truncate at a fixed depth and apply the same estimate. Hence $\sup_z|g_h(z)|=O(1)$, and there is a square-integrable envelope in rescaled normal coordinates. For a window, the distance to the closed window replaces $r$, and the outer edge contributes a strip that vanishes after division by area. In a normal chart over almost every point of $J$, rescale all coordinates by $h$: the metric, horizon and slice converge to their tangent data on bounded sets, chronological and side indicators converge off null cones and separating hyperplanes, and the volume form converges to Lebesgue measure. Dominated convergence gives $g_h\to g_w$ along rescaled normals; the normal Jacobian supplies $h^2$ and $h^m\lambda h^2=1$, which proves \eqref{eq:firstlimit}.
+
+\paragraph{Why $B_w>0$.}
+In this paragraph only, use the reflected normal coordinate $b=-a$, so that the slice is $t=0$ and the far side is $t+b>0$. At $z=(-r,b,0)$ with $b>r>0$ the inserted point is on the far side and the own-anchor term vanishes. Every contributing anchor $x=(-s,a',y)$, with $a'$ its reflected normal coordinate, obeys $-s<a'<s$ and $a'+s\ge b+r$. Its outgoing null ray towards the far side crosses the horizon with $(a'+s)/2$ units of time left before the slice, and the truncated future cone of the crossing point lies in $P_x$ up to null sets, so
+\[
+ |P_x|\ge \kappa_d[(b+r)/2]^d .
+\]
+All contributions to \eqref{eq:insertthin} then have the sign of $P_w'(\lambda v_x)-P_w(\lambda v_x)$, a polynomial whose leading term has degree $\deg P_w$ and a fixed sign for large argument. For $1<r<2$ and $b$ in a sufficiently distant bounded interval the influencing anchors have positive volume, so $g_w\neq0$ on that band. Hence $B_w>0$, even when the weights cancel the leading area.
+
+\begin{proposition}[Exact chaos identity]\label{prop:chaos}
+Let $F=\sum_nw_nH_n$, which is square integrable at every density under (H1)--(H2), and let $U_{p,\rho}$ be its conditional expectation given the parent sprinkling of density $\rho$ after independent $p$-thinning, so that the thinned process has density $\lambda=p\rho$. For every $p\in(0,1]$,
+\[
+ \Var(U_{p,\rho})=\sum_{j\ge1}p^j \mathcal V_j(\lambda).
+\]
+\end{proposition}
+\begin{proof}
+By the Fock-space representation of Last and Penrose \cite[Theorem~1.1]{last}, $\Var U_{p,\rho}=\sum_j\frac1{j!}\|\E D^jU_{p,\rho}\|^2$ in $L^2(\rho^j)$. When $j$ points are added to the parent sprinkling, their mixed difference survives conditional thinning only if all $j$ are retained; coupling the retention marks in the $2^j$ terms of the mixed difference shows $\E D_{z_1}\cdots D_{z_j}U_{p,\rho}=p^j\,\E D_{z_1}\cdots D_{z_j}F(\eta_\lambda)$. The measure has density $\rho=\lambda/p$ in each variable, so the $j$th term is $p^{2j}p^{-j}\mathcal V_j(\lambda)=p^j\mathcal V_j(\lambda)$.
+\end{proof}
+Corollary~\ref{cor:twosided} follows because $p^j\le p$ for $j\ge1$ and $\sum_j\mathcal V_j(\lambda)=\Var_\lambda F$. For Theorem~\ref{th:thin}, the variance bound of Theorem~\ref{th:raw} at density $\lambda$ gives $\sum_{j}\mathcal V_j(\lambda)=O(h^{-m})$ and \eqref{eq:firstlimit} gives $\mathcal V_1(\lambda)\sim AB_wh^{-m}$, so the terms with $j\ge2$ contribute $O(p^2h^{-m})$; this proves \eqref{eq:thinsharp}. The first chaos component is the compensated Poisson integral of $p\,g_h$ against the parent process \cite[Theorem~1.3]{last}, with variance $\sigma_1^2=p\,\mathcal V_1(\lambda)$. Its largest normalised jump is at most $p\sup|g_h|/\sigma_1=O((ph^m)^{1/2})=o(1)$. Expanding the characteristic exponent of the compensated integral divided by $\sigma_1$ gives $-t^2/2+o(1)$ for each fixed $t$, with cubic remainder at most $|t|^3p\sup|g_h|/(6\sigma_1)$. The higher chaos components divided by $\sigma_1$ vanish in $L^2$. This proves \eqref{eq:thinclt}.
+
+\section{Which curvatures the counts distinguish}\label{sec:jets}
+This section proves the first-order expansion \eqref{eq:meanexp} in four dimensions, computes its coefficients, and shows that the means of all the counts determine exactly two combinations of the three curvature scalars. Appendix~\ref{sec:rank} extends the rank statement to every $d\ge3$.
+
+\paragraph{Curvature scalars.}
+Assume a $C^3$ regular collar with uniformly bounded derivatives in enlarged charts and a normal exponential tube of positive radius over $J$. Let $n$ be the future unit normal to $\Sigma$, and $e$ the unit normal to $J$ within $\Sigma$ pointing along the spatial part of the future horizon generator. Put $k=(n+e)/\sqrt2$, so $k\cdot n=-1/\sqrt2$ as in \cite{barton}. With $K(v,w)=g(\nabla_v n,w)$ define the inverse lengths
+\[
+ K_{11}=K(e,e),\qquad K_\parallel=\operatorname{tr}_{TJ}K,\qquad
+ \Theta=\sqrt2\,\operatorname{tr}_{TJ}g(\nabla k,\,\cdot)=\sqrt2\,\theta .
+\]
+Each may vary along $J$. Define the integrated combinations
+\[
+ \cX=\int_J(K_{11}+\tfrac{13}{6}\Theta)\dd A,\qquad
+ \cY=\int_J(K_\parallel-\tfrac43\Theta)\dd A .
+\]
+The weights $13/6$ and $4/3$ are those for which the unmeasured direction of Theorem~\ref{th:jets} drops out.
+
+\begin{theorem}\label{th:jets}
+In $d=4$, for each fixed $n\ge1$,
+\[
+ h^2\E H_n=a_n A+h\,(c_{n,\cX}\,\cX+c_{n,\cY}\,\cY)+O(h^2)
+\]
+at density $h^{-4}$. The coefficient rows of $(A,h\cX,h\cY)$ for $n=1,2,3$ are linearly independent. Every $H_n$ is insensitive at first order to the curvature direction $(-13,8,6)$ in $(K_{11},K_\parallel,\Theta)$. Consequently two fixed contrasts of the first three smoothed counts are asymptotically consistent estimators of $\cX$ and $\cY$ under the bandwidth conditions of Section~\ref{sec:curv}, and additional counts or densities supply no third first-order combination.
+\end{theorem}
+
+\paragraph{The local integral.}
+At $q\in J$ use orthonormal Riemann normal coordinates $(t,z_1,z_2,z_3)$ adapted to $(n,e)$, and write $z_\perp=(z_2,z_3)$. Parametrise the anchoring normal plane by $\exp_q(-sn+s\alpha e)$, $|\alpha|<1$. In a tube free of focal and cut points the past timelike normals meet $J$ orthogonally and fill its past between the two null sheets generated by the null normals; the normal exponential map carries $|\alpha|=1$ onto the sheets. Anchors are integrated over this tube, whose volume density relative to $\dd A\,s\dd\alpha\dd s$ is
+\begin{equation}\label{eq:jac}
+ 1+s\,\mu(\alpha)+O(s^2),\qquad \mu(\alpha)=-K_\parallel+\alpha(\Theta-K_\parallel).
+\end{equation}
+Indeed, differentiating the normal exponential map along $J$ changes a tangent vector $v$ by $-s\nabla_vn+s\alpha\nabla_ve+O(s^2)$ in a parallel frame, and the tangential trace gives \eqref{eq:jac} because $\operatorname{tr}_{TJ}\nabla e=\Theta-K_\parallel$. The tangential--normal cross terms do not enter the first derivative of the determinant, and the two normal directions have no linear correction along these geodesics. Equation~\eqref{eq:jac} is the change of tangential area along the normals; it is the factor that Section~\ref{sec:correction} shows to be missing from the published constants.
+
+In these coordinates the slice is the graph $t=\frac12K_{ij}z_iz_j+O(|z|^3)$ and the horizon the graph $t=z_1+\frac12L_{ab}z_az_b+O(|z|^3)$ with $a,b\in\{2,3\}$ and $\operatorname{tr}L=\Theta$; the null eikonal equation sets the Hessian entries $L_{1j}$ to zero at the origin. Put $z=sZ$. The angularly averaged quadratic slice term on transverse disks is $Q_K(Z)=\frac12K_{11}Z_1^2+\frac14K_\parallel|Z_\perp|^2$. Let $B(\alpha)$ be the unit three-ball centred at $\alpha e_1$ and $B_-(\alpha)=B(\alpha)\cap\{Z_1<0\}$, the part on the far side. With $\kappa=\pi/3$,
+\[
+ f_0(\alpha)=\frac{(1-\alpha)^3(5+3\alpha)}{16},\qquad
+ j(\alpha)=-\frac{(1+\alpha)^2(1-\alpha)^3}{8},
+\]
+the flat far-side fraction and the first-order horizon variation, the two cap volumes obey
+\begin{align*}
+ V_x&=\kappa s^4[1+s\,\phi(\alpha)+O(s^2)],&
+ \phi&=\kappa^{-1}\int_{B(\alpha)}Q_K\dd Z,\\
+ v_x&=\kappa s^4[f_0(\alpha)+s\,\psi(\alpha)+O(s^2)],&
+ \psi&=\kappa^{-1}\int_{B_-(\alpha)}Q_K\dd Z+\tfrac12\Theta j(\alpha).
+\end{align*}
+Moving the slice adds its height times the area of the top section, and for the far-side volume only over $B_-(\alpha)$; moving the horizon removes its graph height on the other boundary, and rotational symmetry leaves only $\operatorname{tr}L$. The full-cap variation $\phi$ is the small-cone volume expansion of \cite{buck,jubb}; compare \cite{gibbons,khetrapal}.
+
+For the remainder, set $\varsigma(Z)=-1+|Z-\alpha e_1|$. In rescaled variables the light-travel time from the Lorentzian metric differs from its flat value by a factor $1+O(s^2)$ in bounded balls, and the volume density by $O(s^2)$. The leading far-side thickness at $Z$ is $[-\max(\varsigma(Z),Z_1)]_+$. Replacing the top by the slice graph and the second lower boundary by the horizon graph perturbs each height by $O(s)$. Away from the strips $|\varsigma|,|Z_1|,|\varsigma-Z_1|\le Cs$ the active boundary is stable. Each strip has spatial volume $O(s)$ uniformly in $\alpha$; for the last, fix $Z_1$: squaring $|Z-\alpha e_1|=1+Z_1+O(s)$ confines $|Z_\perp|^2$ to an interval of width $O(s)$, an annulus of area at most $C's$. So the linearisation error is $O(s^2)$ in all switching regions, and the cubic graph remainders give the same bound. Compactness allows integration over $q$.
+
+With $\Gamma_n=\Gamma(n+3/4)/(4\,n!\,\kappa^{3/4})$, the first-order coefficient density is
+\begin{equation}\label{eq:curvrow}
+ \Gamma_n\int_{-1}^1 \left[\mu f_0^n+n \psi f_0^{\,n-1}
+                 -(n+\tfrac34)\phi f_0^n\right]\dd\alpha .
+\end{equation}
+The first two terms come from the tube density and the allowed cap, the third from the void probability; the factor $n+3/4$ is the ratio of successive gamma integrals over depth. Putting $s=ht$, the exponent stays below $-ct^4$ in a shortened collar, so the Taylor remainder is at most $h^2$ times a polynomial in $t$ times $e^{-ct^4}$, and larger depths contribute exponentially little. This proves the expansion.
+
+\paragraph{One lost direction and two measurable combinations.}
+By linearity, test the curvature triple $(K_{11},K_\parallel,\Theta)=(-13,8,6)$. Disk integration gives
+\[
+ \mu=-2(\alpha+4),\quad \phi=-2(13\alpha^2+1),\quad
+ \psi=-\tfrac18(\alpha-1)^3(7\alpha^2+24\alpha-11).
+\]
+For $G(\alpha)=(\alpha^2-1)(13\alpha-2)/2$, polynomial multiplication gives $Gf_0'=\psi-\phi f_0$ and $G'=\mu-\frac34\phi$, so the integrand of \eqref{eq:curvrow} is exactly $(Gf_0^n)'$, and it integrates to zero for every $n$. This proves the rank bound for the whole family, which a test of finitely many $n$ could not establish.
+
+For the lower bound, strip the factor $\Gamma(1/2)/(4\sqrt\kappa)$ from the area column and $\Gamma(3/4)/(4\kappa^{3/4})$ from each curvature column. The first three rows for $(A,h\cX,h\cY)$ are
+\[
+ \begin{pmatrix}
+ 2/5 &-21/50 &-21/50\\
+ 3/14&-101/400&-81/400\\
+ 83/572&-59/320&-107/832
+ \end{pmatrix},\qquad \det=\frac{307}{11440000}.
+\]
+These entries follow from \eqref{eq:curvrow} by integrating polynomials on $[-1,1]$; for example, at fixed longitudinal coordinate $\zeta$ the disk integrands defining $\phi$ and $\psi$, divided by $\kappa$, are $\frac32\zeta^2[1-(\zeta-\alpha)^2]$ and $\frac38[1-(\zeta-\alpha)^2]^2$ for $K_{11}$ and $K_\parallel$, integrated from $\alpha-1$ to $\alpha+1$ for the full cap and to $0$ for the far-side section. In the basis $(K_{11},K_\parallel,\Theta)$ the stripped coefficients of $H_1$ are $(-21/50,-21/50,-7/20)$.
+
+Restoring the column factors gives a numerical matrix $\mathsf D$ whose columns multiply $(A,h\cX,h\cY)$. Applying the second and third rows of $\mathsf D^{-1}$ to $h(U_1,U_2,U_3)^\top$ estimates $(\cX,\cY)$; the area coefficient is zero and Theorem~\ref{th:thin} controls the variance. The limiting covariance of the two estimators is nonsingular by the positivity of the first response and polarisation. The small determinant has a practical cost: the asymptotic variance constants of the two estimators are $1330$ and $2205$ (in units of $A/(\rho h^4)$), with correlation $0.97$, against $0.659$ for the two-count contrast of Section~\ref{sec:curv}. Separating $\cX$ from $\cY$ is consistent asymptotically, but at moderate densities only the combination measured by the two-count contrast is accurately determined.
+
+\paragraph{The lost direction is realised.}
+Let the tangential coordinates parametrise a flat two-torus and use, in a small collar,
+\[
+ g=-\dd t^2+e^{2\gamma t}\dd x^2+
+ e^{2(\alpha_0 t+\beta x)}(\dd y_1^2+\dd y_2^2),
+\]
+with $\Sigma=\{t=0\}$ and the null surface $x=\int_0^t e^{-\gamma v}\dd v$, its future side below that graph in $x$. At the cut, $(K_{11},K_\parallel,\Theta)=(\gamma,2\alpha_0,2\alpha_0+2\beta)$. The choice $(\gamma,\alpha_0,\beta)=\varepsilon(-13,4,-1)$ gives $\varepsilon(-13,8,6)$ with the same cut area as the flat product, and every first-order mean coefficient vanishes although the curvatures differ. This concerns first-order means only; higher orders, fluctuations or other observables may distinguish such geometries.
+
+\section{A correction to the published first-order constants}\label{sec:correction}
+This section shows that the published first-order constants omit the tube density \eqref{eq:jac}, verifies the omission on an exact spherical example, and tabulates corrected values.
+
+\paragraph{Where the factor is lost.}
+Barton et al.\ write the expected count as an integral over $J$ of a local integral $I_n^{(d)}(q;l,\tau)$ \cite[Eqs.~(4.16)--(4.17)]{barton}. Their Eq.~(4.17) correctly includes the factor $\sqrt{-g(x,y)/\sigma(y)}$ of their Florides--Synge normal coordinates \cite{florides}, which by their Eq.~(4.10) is $1+O(x)$ with a linear term. Before their Eq.~(4.22) they replace these coordinates by Riemann normal coordinates at the base point $q$, stating that the determinant ``has the same form'' in both, and then use $\sqrt{-g}=1+O(\varepsilon^2)$ \cite[Eqs.~(4.23), (4.30)]{barton}. The two coordinate systems agree at $q$, but their volume densities differ at linear order along the normal plane: the Riemann normal coordinates centred at one point do not follow the tangential area of the neighbouring normal planes. The lost term is exactly $s\mu(\alpha)$ in \eqref{eq:jac}. Their Eqs.~(4.16)--(4.17) and the integration against the area of $J$ are correct; only the replacement before Eq.~(4.22) drops the factor. All their first-order constants in Section~5 are computed with unit density in the normal plane.
+
+\paragraph{An exact check on a sphere.}
+In four-dimensional Minkowski space take the slice $t=0$ and the expanding null sphere $|\mathbf r|=R+t$, with the interior as the far side. The cut is a sphere of area $A=4\pi R^2$; the slice is flat, so only the null expansion $\Theta=2/R$ contributes at first order. This is the time reverse of the set-up of \cite[Sec.~5.2.3]{barton}. At depth $s<\tau<R/3$ let an anchor have radius $R+x$, $-s<x<s$. At intermediate depth $\sigma$ the spatial section of $P_x$ is the intersection of balls of radii $s-\sigma$ and $R-\sigma$ whose centres are $R+x$ apart, nonempty for $0\le\sigma<(s-x)/2$. Integrating the lens volume gives exactly
+\begin{equation}\label{eq:lens}
+ v(s,x)=\frac{\pi}{48}(s-x)^3(5s+3x)
+         -\frac{\pi}{24(R+x)}(s-x)^3(s+x)^2 ;
+\end{equation}
+two balls of radii $r_1,r_2$ at distance $D$ in partial overlap intersect in volume $\pi(r_1+r_2-D)^2[D^2+2D(r_1+r_2)-3(r_1-r_2)^2]/(12D)$. The capped cone has volume $\kappa s^4$, and the anchor measure per unit area of $J$ is \emph{exactly} $(1+x/R)^2\dd x\dd s$. With $\alpha=x/s$, $v/(\kappa s^4)=f_0(\alpha)+s\,j(\alpha)/(R+s\alpha)$, and expanding the exact one-anchor integral gives
+\begin{equation}\label{eq:spherical}
+ \frac{h^2}{A}\E H_n=a_n+\frac{h}{R}\beta_n+O\big((h/R)^2\big),
+\end{equation}
+with
+\[
+ I_n=\int_{-1}^1 f_0^n\dd\alpha,\quad a_n=\frac{\Gamma(n+1/2)}{4\, n!\,\kappa^{1/2}}I_n,\qquad
+ J_n=\int_{-1}^1[2\alpha f_0^n+n f_0^{n-1}j]\dd\alpha,\quad \beta_n=\frac{\Gamma(n+3/4)}{4\, n!\,\kappa^{3/4}}J_n .
+\]
+The factors $s\dd s$ and $s^2\dd s$ integrate against $s^{4n}\exp[-\kappa(s/h)^4]$ by the gamma integral; on $s<\tau$ the ratio $s/(R+s\alpha)$ has a uniformly bounded quadratic remainder in $s/R$, and the rescaled tail above $\tau/h$ is exponentially small.
+
+The term $nf_0^{n-1}j$ is the cap correction, identical to \cite[Eq.~(5.47)]{barton}; the term $2\alpha f_0^n$ is the shell factor $(1+x/R)^2$, i.e.\ \eqref{eq:jac} with $\Theta=2/R$. The identity $j=(1-\alpha^2)f_0'/6$ and an integration by parts give
+\[
+ \int_{-1}^1 n f_0^{n-1}j\dd\alpha=\frac13\int_{-1}^1\alpha f_0^n\dd\alpha,\qquad
+ J_n=7\int_{-1}^1 n f_0^{n-1}j\dd\alpha .
+\]
+So for every $n$ the integrated null-expansion coefficient is seven times the cap-only value. For $n=1,2$, $(I_1,J_1)=(4/5,-14/15)$ and $(I_2,J_2)=(4/7,-38/45)$; with $\Gamma_\star=3^{1/4}\Gamma(3/4)/\pi^{3/4}$,
+\[
+ a_1=\sqrt3/10,\quad a_2=3\sqrt3/56,\qquad
+ \beta_1/a_1=-7\Gamma_\star/4,\quad \beta_2/a_2=-931\Gamma_\star/360 .
+\]
+Barton's $b^{(4)}_{3,1}\simeq-0.0209261$ with $\theta=\sqrt2/R$ gives a slope $\sqrt2\,b^{(4)}_{3,1}\simeq-0.029594$; the exact slope is $\beta_1\simeq-0.207157$. For the contrast $w=(1/a_1,-1/a_2)$ the target is
+\[
+ C_w=\frac{301\Gamma_\star}{360}\frac{A}{R}\simeq0.571434\,\frac{A}{R}.
+\]
+Section~\ref{sec:num} tests these slopes by direct simulation.
+
+\paragraph{All three constants change.}
+The same factor alters the coefficients of the extrinsic curvature. Barton et al.\ use inertial coordinates $(X^0,X^1,Y)$, $Y\in\mathbb R^{d-2}$, a time-reversed picture in which the anchors lie to the future of the cut, the horizon $X^0=-X^1$, and a parameter $a>0$. In their set-up for $b^{(4)}_{1,n}$ (slice $X^0=a|Y|^2$) the cut is curved, with mean-curvature vector $4a(1,-1)$ in the $(X^0,X^1)$ plane, and the tube density is $1+4a(X^0+X^1)$. In their set-up for $b^{(4)}_{2,n}$ (slice $X^0=a(X^1)^2$) the cut is flat and the density is one; in that for $b^{(4)}_{3,n}$ it is the shell factor. Integrating their own first-order volume expansions \cite[Eqs.~(5.6), (5.12), (5.29), (5.34), (5.47)]{barton} without the density reproduces every one of their nine printed constants to all printed digits; including it gives the values in Table~\ref{tab:corr}. Because their $b_{2,n}$ is obtained by subtracting $b_{1,n}$ from the set-up with $K=K_{11}$, which has no density correction, the corrected $b_{2,n}$ changes by the opposite amount and the total coefficient $b_{1,n}+b_{2,n}$ of $K_{11}$ is unchanged. The corrected values agree exactly with Theorem~\ref{th:jets}, through the dictionary $K_{11}\mapsto b_1+b_2$, $K_\parallel\mapsto b_1$, $\Theta\mapsto b_3/\sqrt2$.
+
+\begin{table}[ht]\centering
+\caption{First-order constants of Barton et al.\ in their basis $b_{1,n}K+b_{2,n}K_{11}+b_{3,n}\theta$ ($d=4$), as printed \cite[Eqs.~(5.14)--(5.16), (5.38)--(5.40), (5.51)--(5.53)]{barton} and after restoring the tube density. With $c=\Gamma(3/4)/(4(\pi/3)^{3/4})$, the corrected values are exactly $c(-21/50,\,0,\,-7\sqrt2/20)$ for $n=1$, $c(-81/400,\,-1/20,\,-133\sqrt2/480)$ for $n=2$ and $c(-107/832,\,-29/520,\,-1897\sqrt2/8320)$ for $n=3$.}\label{tab:corr}
+\begin{tabular}{crrrrrr}
+\toprule
+& \multicolumn{2}{c}{$b_{1,n}$ (coefficient of $K$)} & \multicolumn{2}{c}{$b_{2,n}$ (of $K_{11}$)} & \multicolumn{2}{c}{$b_{3,n}$ (of $\theta$)}\\
+$n$ & printed & corrected & printed & corrected & printed & corrected\\
+\midrule
+1 & $-0.0355127$ & $-0.1242944$ & $-0.0887817$ & $0$ & $-0.0209261$ & $-0.1464824$\\
+2 & $-0.0192360$ & $-0.0599277$ & $-0.0554886$ & $-0.0147970$ & $-0.0165665$ & $-0.1159652$\\
+3 & $-0.0132319$ & $-0.0380595$ & $-0.0413319$ & $-0.0165043$ & $-0.0136321$ & $-0.0954248$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two consequences deserve emphasis. First, for single links ($n=1$) the corrected coefficients of $K_{11}$ and $K_\parallel$ are equal, so $H_1$ responds to the slice only through its total extrinsic curvature $K$. Second, on a stationary horizon $\Theta=0$, so the sevenfold change of the expansion coefficient plays no role there; the change of the Schwarzschild coefficient in Section~\ref{sec:bh} comes entirely from the $K_\parallel$ term of \eqref{eq:jac}. Hom\v{s}ak and Veroni mention an unpublished study by N.~Tananitaporn that found a discrepancy in the expansion correction for a dynamical horizon in flat spacetime \cite[Sec.~VII.A]{homsak}. The sevenfold factor is a candidate explanation, which we could not test because that study's data are not public.
+
+\section{Numerical checks}\label{sec:num}
+This section reports three kinds of numerical check: the four-dimensional noise constants, direct simulations of the first-order coefficients at an expanding null sphere, and a demonstration of the smoothed curvature statistic. Appendix~\ref{sec:repro} lists commands, data and software.
+
+\paragraph{Noise constants in four dimensions.}
+For the planar horizon the covariance constants of \eqref{eq:tangent} can be computed without differencing two large empirical moments: after integrating the common scale of the two depths analytically, the remaining bounded integral involves overlap volumes of two truncated cones, evaluated by randomised quasi-Monte Carlo with independent scrambles. As a separate check we drew independent Poisson sprinklings in tangentially periodic boxes and counted molecules by direct causal comparison: $24{,}000$ boxes of side $12$ and depth $2.6$ (in units of $\ell$), and $9{,}000$ of side $10$ and depth $2.2$. Both sides exceed four times the depth, so the boxes reproduce the planar covariance per area; the omitted depth tails in the one-molecule variance are below $7\times10^{-18}$ and $4\times10^{-8}$.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Method & $S_{11}$ & $S_{12}$ & $S_{22}$\\
+\midrule
+Cone-overlap integration & 0.20282 & 0.00854 & 0.10177\\
+Independent sprinklings, side 12 & 0.20267 & 0.01056 & 0.10146\\
+Standard errors, side 12 & 0.00190 & 0.00093 & 0.00095\\
+\bottomrule
+\end{tabular}
+\end{center}
+The side-12 mean count per unit area was $0.173778\pm0.000242$ and the side-10 mean $0.173221\pm0.000472$, against the exact $\sqrt3/10=0.173205$. The side-12 run lies $2.4$ standard errors above the exact mean and $2.2$ above the integrated $S_{12}$; the side-10 run agrees with the mean and lies $1.8$ standard errors above the integrated $S_{12}$. A further run of $50{,}000$ boxes, made after seeing these discrepancies, gave $S_{12}=0.00895\pm0.00064$ and $S_{11}=0.20318\pm0.00133$. Pooling all three runs by inverse variance still gives $S_{12}$ about $2.3$ standard errors above the integral, so we regard the integral as the reference value and the simulations as a coarse check; with many compared quantities, one such deviation is not surprising. The implications are
+\[
+ {\rm sd}(\widehat A_1)\simeq 2.60\,\ell\sqrt A,\qquad
+ {\rm sd}\big[\ell(H_1/a_1-H_2/a_2)\big]\simeq4.19\sqrt A .
+\]
+Since $S_{11}$ exceeds $a_1$ by $17\%$, an independent-Poisson model for $H_1$ would understate its variance by about $15\%$. The first-response constants of Theorem~\ref{th:thin} are $B_{ij}=\int g_ig_j\dd^2u$, where $g_n$ is the first response \eqref{eq:insertthin} of $H_n$ alone in the tangent geometry (so $B_w=w^\top Bw$); for $H_1,H_2$,
+\[
+ (B_{ij})\simeq
+ \begin{pmatrix}0.04881142&0.02442433\\0.02442433&0.01783653\end{pmatrix},
+ \qquad B_{(1/a_1,-1/a_2)}\simeq0.659255 .
+\]
+They need only two quadratures after the tangential variables are removed: for an anchor $(-s,a,y)$ affecting $z=(-r,b,0)$, the allowed $y$ form a disk of area $\pi[(s-r)^2-(b-a)^2]_+$ when $s>r$, with $|C_x|=\pi s^4/3$ and $|P_x|=\pi(s+a)^3(5s-3a)/48$ in the reflected convention of Section~\ref{sec:curv}. Changing the quadrature order from $48$ to $64$ and the depth cut-off from $3.2$ to $4$ changes $0.659255$ by less than $10^{-11}$; this is an empirical convergence check. Differentiating the exact flat mean density $a_n\lambda^{m/d}$ with respect to intensity shows that the normal-plane integral of the first response of $H_n$ equals $(m/d)a_n$; the quadrature reproduces this to within $4\times10^{-16}$ for $n=1,2,3$.
+
+\paragraph{Direct simulations at an expanding null sphere.}
+The constants of Section~\ref{sec:correction} and Theorem~\ref{th:jets} were tested by direct Poisson sprinkling in four-dimensional Minkowski space at unit density, using the expanding null sphere $|\mathbf r|=R+t$ with the interior as the far side. Two slices were used. The \emph{flat slice} $t=0$ has $K_{11}=K_\parallel=0$ and $\Theta=2/R$, so it isolates the null-expansion coefficient. The \emph{hyperboloid slice} $t=\sqrt{L^2+r^2}-\sqrt{L^2+R^2}$ with $L=3R$ meets the null sphere in the same cut and has $K_{11}=1/L$, $K_\parallel=2/L$ and $\Theta=2(\sqrt{L^2+R^2}+R)/(LR)$; it adds the extrinsic-curvature terms. Events were drawn in a layer of depth $3\ell$ below the slice (deeper anchors carry relative weight of order $e^{-85}$ for the raw counts and $e^{-21}$ for $p=1/4$) and in a radial shell about the cut chosen to contain the complete capped cone of every eligible anchor ($\pm6\ell$ for the flat slice, wider on the outer side for the hyperboloid); the program checks this containment for every scored anchor. All events in each cone were enumerated, and the program recorded $H_1,H_2,H_3$ and the smoothed counts $U_n(p)$ of \eqref{eq:thincount} for $p=1/2$ and $1/4$ in each realisation. The flat slice used $R/\ell=10,14,20,28,40$ with $2000$, $1419$, $443$, $174$ and $76$ realisations; the hyperboloid used $R/\ell=12,16,24,32$ with $150$, $80$, $30$ and $16$. The flat-slice runs were stopped early under heavy machine load, after interim fits had been inspected; the hyperboloid counts were fixed before its results were analysed. Every realisation is reproducible from fixed seeds. For each count we fitted $(h^2\E H_n/A-a_n)R/h=\beta_n+\gamma_n h/R$ across radii by weighted least squares, where $h=p^{-1/4}\ell$ is the effective length ($h=\ell$ for the raw counts), and compared the intercept $\beta_n$ with the corrected and with the published constants.
+\begin{center}\small
+\begin{tabular}{llccc}
+\toprule
+Slice & Statistic & $n=1$ & $n=2$ & $n=3$\\
+\midrule
+Flat & fitted, raw counts & $-0.2099\pm0.0076$ & $-0.1688\pm0.0050$ & $-0.1371\pm0.0042$\\
+ & fitted, $U_n(1/4)$ & $-0.2084\pm0.0020$ & $-0.1650\pm0.0012$ & $-0.1359\pm0.0008$\\
+ & corrected constants & $-0.2072$ & $-0.1640$ & $-0.1350$\\
+ & published constants & $-0.0296$ & $-0.0234$ & $-0.0193$\\
+\midrule
+Hyperboloid & fitted, raw counts & $-0.420\pm0.030$ & $-0.280\pm0.023$ & $-0.263\pm0.016$\\
+ & fitted, $U_n(1/4)$ & $-0.4240\pm0.0082$ & $-0.3026\pm0.0050$ & $-0.2353\pm0.0038$\\
+ & corrected constants & $-0.4117$ & $-0.2924$ & $-0.2308$\\
+ & published constants & $-0.1062$ & $-0.0702$ & $-0.0538$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the flat slice every fit (raw counts, $p=1/2$ and $p=1/4$) agrees with the corrected constants within $1.2$ standard errors and excludes the published constants by at least $23$ standard errors. On the hyperboloid slice the published constants are excluded by at least $9$ standard errors. Agreement with the corrected constants is good for $n=1$ (within $1.5$ standard errors) but looser for $n=2,3$: the raw-count fits are within about $2$ standard errors, while the smoothed fits lie $0.004$ to $0.018$ below the prediction, $1.2$ to $3.5$ standard errors (the largest for $U_3(1/2)$); the nine hyperboloid fits share the same sprinklings, and the residual sums reach $6.7$ for two degrees of freedom. At the smallest radii the curvature radius $1/\Theta\approx R/2.8$ is only a few smoothing lengths, so terms beyond the first order in $h/R$ may be appreciable; but a fit with an added quadratic term widens the uncertainties without removing the offset ($U_3(1/2)$ stays $3.0$ standard errors away), so the source of the discrepancy is not identified. We report it as it stands. Holding the corrected $K_{11}$ and $\Theta$ coefficients fixed (the latter tested by the flat slice), the hyperboloid fit for $U_1(1/4)$ implies a coefficient of $K_\parallel$ in $H_1$ of $-0.143\pm0.012$ (statistical error of the fit only), against the corrected $-0.1243$ and the published $-0.0355$. This is the coefficient that drives the Schwarzschild comparison of Section~\ref{sec:bh}.
+
+\paragraph{The curvature statistic on single realisations.}
+The same runs illustrate Section~\ref{sec:curv}. For the contrast $w=(1/a_1,-1/a_2)$ the target on the flat slice is $C_w=0.571434\,A/R$ (and $0.774217\,A/R$ on the hyperboloid). The raw contrast $\ell(H_1/a_1-H_2/a_2)$ has, in one realisation, a standard deviation of about $1.9$ to $2.0$ times its target at every radius from $10\ell$ to $40\ell$ on the flat slice, as Proposition~\ref{prop:rawcurv} predicts ($\sqrt{17.52/(4\pi)}/0.5714\approx2.07$): it does not improve with size. The smoothed contrast $h(U_1/a_1-U_2/a_2)$ at $p=1/4$ ($h=\sqrt2\,\ell$) has standard deviation about $0.24$ to $0.25$ times its target at every radius, and its mean rises from $0.90$ to $1.01$ times the target as $R/h$ grows, as expected from an $O(h/R)$ bias; on the hyperboloid slice the corresponding figures are $0.17$ to $0.18$ and $0.78$ to $0.99$. On the flat slice its variance per unit area, $0.23$ to $0.26$, lies between the asymptotic values $pB_w\approx0.165$ and $p\,w^\top Sw\approx4.4$ of the bounds of Corollary~\ref{cor:twosided}. Consistency proper needs $p\to0$ as the cut grows; these fixed-$p$ runs show the size of the variance reduction and of the bias at realistic sizes.
+
+\section{The Schwarzschild link count}\label{sec:bh}
+This section applies the corrected constants to the Schwarzschild slice simulated by Hom\v{s}ak and Veroni and compares with their published fit.
+
+Hom\v{s}ak and Veroni \cite{homsak} counted \emph{Links}: crossing links whose outside element is maximal-but-one below the slice $t^*=0$ of ingoing Eddington--Finkelstein coordinates. A Link has one outside anchor whose only successor below the slice is inside, so the number of Links is $H_1$, and their flat constant is $a_1=\sqrt3/10$.\footnote{Their Eqs.~(32)--(33) print the far-side volume in the exponent where the full capped volume is meant; their verbal definition, their constant $\sqrt3/10$ and their code agree with $H_1$.} Their $\Lambda_n$ molecules group links at the inside element and are different observables from $H_n$ for $n>1$. Write their expansion as $\E H_1=a_1A/\ell^2+c_1\sqrt A/\ell+O(1)$ in a continuum limit at fixed geometry.
+
+The horizon is stationary, so $\Theta=0$. On the slice $t^*=0$, with $y=2M/r$, the future unit normal has radial component $n^r=-y/\sqrt{1+y}$, and at $r=2M$
+\[
+ K_{11}=\frac{3\sqrt2}{16M},\qquad K_\parallel=-\frac{\sqrt2}{2M},\qquad K=-\frac{5\sqrt2}{16M},\qquad \sqrt A=4\sqrt\pi M,
+\]
+in agreement with \cite[Eqs.~(B16)--(B17)]{homsak}. By Theorem~\ref{th:jets} (Table~\ref{tab:corr}) the coefficients of $K_{11}$ and $K_\parallel$ in $H_1$ are both
+\[
+ b_*=-\frac{21\Gamma(3/4)}{200(\pi/3)^{3/4}}\simeq-0.12429442,
+\]
+so $c_1=b_*K\sqrt A=+0.38944988\ldots$. The published constants give instead $(b_{1,1}K+b_{2,1}K_{11})\sqrt A\simeq-0.0556$, the value $-0.0558$ of \cite[Eq.~(38)]{homsak} up to rounding. The difference comes entirely from the corrected coefficient of $K_\parallel$ ($-0.1243$ instead of $-0.0355$). The same calculation predicts $c_2=+0.15995$ and $c_3=+0.08822$ for $H_2$ and $H_3$ on this slice; testing them requires grouping successors by their outside anchor, which the published $\Lambda_n$ counts do not do.
+
+\paragraph{Comparison with the published simulations.}
+Hom\v{s}ak and Veroni fitted $c_1=0.4\pm0.2$ jointly with $a_1$, from $83$ masses with $200$ sprinklings each \cite[Eq.~(40)]{homsak}, and $0.4\pm0.4$ in a run with a wider sprinkling window \cite[Eq.~(E1)]{homsak}. Their event-level data are not public. Their archived figures \cite{archive} contain the plotted means and spreads as vector drawing commands, from which we recovered all $83$ and $19$ points; these reproduce the archived notebook fit ($c_1=0.38471\pm0.17336$, $a_1=0.173227$). This agreement checks the reconstruction; it is not an independent replication. The corrected value was derived without reference to these data, but it was sought because of the sign discrepancy they revealed.
+
+The plotted bars are the spread among individual sprinklings, propagated from separate molecule classes without their covariances, and were used as fit weights. They are not standard errors of the $83$ means: the weighted residual sum is $0.33$ for $81$ degrees of freedom. Table~\ref{tab:bh} gives the fit under the published weights and, as a secondary analysis, with each bar divided by the square root of the number of sprinklings, which treats it as a standard error. The second reading assumes that the masses are independent and that the plotted spread approximates the per-sprinkling standard deviation; its residual sum, $66$ on $81$ degrees of freedom, is consistent with that reading.
+
+\begin{table}[ht]\centering
+\caption{Fits of $\E H_1=a_1A/\ell^2+c_1\sqrt A/\ell$ (and with a constant term) to the means reconstructed from the archived figures of \cite{homsak}. $\Delta\chi^2$ is the increase in the weighted residual sum when $c_1$ is fixed at the stated value, $a_1$ (and the constant) remaining free.}\label{tab:bh}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Weights (main run, 83 masses) & $c_1$ fitted & $\Delta\chi^2$ at $-0.0558$ & at $0$ & at $+0.38945$\\
+\midrule
+Published weights & $0.385\pm0.173$ & $6.5$ & $4.9$ & $0.00$\\
+\quad with constant term & $0.380\pm0.528$ & $0.7$ & $0.5$ & $0.00$\\
+Standard-error reading & $0.385\pm0.012$ & $1291$ & $985$ & $0.15$\\
+\quad with constant term & $0.380\pm0.037$ & $136$ & $104$ & $0.06$\\
+\midrule
+Wider window (19 masses), s.e.\ reading & $0.360\pm0.043$ & $95$ & $71$ & $0.49$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under the published weights the data are compatible with the corrected value and, more weakly, with the earlier one. Under the standard-error reading the corrected value lies within half a standard error of the fit and the value from the published constants is excluded by a large margin, with or without a constant term. Three limitations remain. The simulation windows have fixed size in units of $\ell$, whereas our expansion is a limit at fixed geometry with complete cones; the anchors deeper than $3\ell$ carry weight of order $e^{-85}$, so depth truncation is negligible, but we have no complete bound on window effects. The comparison constrains one number, the coefficient of $K$, and therefore cannot by itself single out the mechanism that produces it; the derivation in Section~\ref{sec:correction} and the simulations of Section~\ref{sec:num} do that. And it is retrospective.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=.85\linewidth]{schwarzschild.pdf}
+\caption{First-order coefficient $c_1$ of the Schwarzschild link count on the slice $t^*=0$. Diamonds: the value from the published constants and the corrected value. Circles: the published joint fit with its quoted uncertainty \cite[Eq.~(40)]{homsak}, and our refit of the reconstructed means under the standard-error reading (Table~\ref{tab:bh}).}\label{fig:bh}
+\end{figure}
+
+\section{Scope}\label{sec:scope}
+This section states what the results do and do not cover.
+
+The answer to the single-realisation question of Barton et al.\ is affirmative for regular spacelike cuts in $d\ge3$, given the causal order together with the horizon and slice labels, which is the setting of their question \cite[Sec.~6.1]{barton}. Locating a horizon in an unlabelled causal set is a different and harder problem. The universal noise constants arise because the region governing fluctuations shrinks to a flat cone at almost every point of the cut; that a surface-supported count obeys a law of large numbers is expected from stabilisation theory \cite{yukich,lsy}, and the new content is the covariance constants, their positivity for contrasts that cancel the area, the critical role of $d=4$ for curvature, and the smoothed estimator. Null slicing surfaces, where Machet and Wang \cite{machet} found nonlocal contributions to the mean, are not covered, nor are an unregulated infinite past, creases in the cut, or correlations from a dynamical causal-set path integral. The area law proved here is kinematical: it concerns Poisson sprinklings of a fixed geometry. A derivation of black-hole entropy would also need a physical ensemble of causal sets and a relation between microscopic states and macroscopic entropy.
+
+\paragraph{AI use.}
+This manuscript, its proofs and its code were produced with substantial assistance from AI systems. Checks were made by independent recomputation (exact symbolic calculations, separate quadratures and direct simulations) and by AI-assisted adversarial review; it has not been refereed.
+
+\appendix
+\section{First-order curvature information in every dimension}\label{sec:rank}
+This appendix proves that, in every dimension $d\ge3$, the first-order means determine exactly two combinations of the three curvature scalars.
+
+\begin{theorem}\label{th:rank}
+Let $d\ge3$, assume the smooth collar of Section~\ref{sec:jets}, and use the scalars $K_{11}$, $K_\parallel$ and $\Theta$ defined there. Through first order the integrated means $\E H_n$, $n\ge1$, determine exactly the area and the integrals of
+\begin{equation}\label{eq:twojet}
+ K_{11}+\frac{2d+5}{d+2}\Theta,\qquad
+ K_\parallel-\frac{d+4}{d+2}\Theta .
+\end{equation}
+\end{theorem}
+This is a statement about expectation coefficients; estimating the two integrals on one sprinkling also needs the hypotheses and bandwidth conditions of Theorem~\ref{th:thin}. For $d=4$ the combinations \eqref{eq:twojet} are those of Theorem~\ref{th:jets}.
+
+\paragraph{Local calculation.}
+Let $m=d-2$, $\omega_m$ the volume of the unit $m$-ball, $\kappa=\omega_{d-1}/d$ and $C_d=\omega_m/(d\kappa)$. Take inertial coordinates $(t,X,Y)$, $Y\in\mathbb R^m$, at a point of the cut, oriented so that the future horizon is tangent to $t=X$, and an anchor at $(-s,s\alpha,0)$ with $s>0$, $-1<\alpha<1$. To first order in curvature the ambient metric may be replaced by its tangent metric, since its normal-coordinate corrections are quadratic. The slice is a graph whose quadratic normal and tangential traces are $K_{11}$ and $K_\parallel$; the horizon graph has quadratic tangential trace $\Theta$, and its null condition forces the longitudinal entries of its spatial Hessian to vanish at the point. Rotating the transverse ball removes mixed and trace-free terms from the integrated variations. The far side is $t>X$ at linear order. Relative to the cut's area the first variation of the tube density is $s\,\mathbf j\cdot(K_{11},K_\parallel,\Theta)$ with $\mathbf j=(0,-1-\alpha,\alpha)$, by \eqref{eq:jac}.
+
+Let $\varphi(\alpha)$ be the fraction of the flat capped cone on the far side; the cap has volume $\kappa s^d$. The vectors $\boldsymbol\phi,\boldsymbol\psi$ below are the first variations of the full and far-side volumes, in units of $\kappa s^{d+1}$, per unit curvature in the basis $(K_{11},K_\parallel,\Theta)$. Put
+\[
+ W_i=\int_{-1}^{-\alpha}w^i(1-w^2)^{(d-2)/2}\dd w,\qquad \Delta(\alpha)=(1-\alpha^2)^{d/2}.
+\]
+Integrating the flat cone in null coordinates gives
+\[
+ \varphi=C_d(W_0+W_1),\qquad \varphi'=-C_d(1-\alpha)(1-\alpha^2)^{(d-2)/2}.
+\]
+In null differences from the anchor, $\xi,\eta\ge0$, $\xi+\eta\le2s$ and $|Y|^2\le\xi\eta$; the far portion has $\xi>s(1+\alpha)$, and integrating over $Y$ and $\eta$ gives this formula with $w=1-\xi/s$. Direct integration gives $W_1=-\Delta/d$ and $W_2=(W_0+\alpha\Delta)/(d+1)$.
+
+The top spatial ball has longitudinal variable $X=\alpha+w$ and transverse squared radius $1-w^2$ (unit scale). Moving the top by $K_{11}X^2/2$ or by $K_\parallel|Y|^2/(2m)$ gives
+\[
+ \psi_{11}=\tfrac{dC_d}{2}(\alpha^2W_0+2\alpha W_1+W_2),\qquad
+ \psi_\parallel=\tfrac {C_d}2(W_0-W_2),
+\]
+and over the full interval $-1<w<1$
+\[
+ \boldsymbol\phi=\left(\tfrac d2[\alpha^2+1/(d+1)],\;\tfrac{d}{2(d+1)},\;0\right).
+\]
+Moving the null surface by $\Theta|Y|^2/(2m)$ removes far-side volume. At depth $\zeta$ the squared radius of the disk on the horizon is $1-\alpha^2-2(1+\alpha)\zeta$, $0<\zeta<(1-\alpha)/2$, and integrating $-|Y|^2/(2m)$ over this family gives
+\[
+ \psi_\Theta=-\frac{C_d}{2(d+2)}(1-\alpha)(1-\alpha^2)^{d/2}.
+\]
+
+\paragraph{Remainder.}
+Scale the cap to depth one. At fixed $(X,Y)$ its thickness is the positive part of the top graph minus the larger of the horizon graph and $-1+\sqrt{(X-\alpha)^2+|Y|^2}$. The curvature perturbations of the graphs are $O(s)$, their Taylor remainders $O(s^2)$ for surfaces with bounded third derivatives, and the light-cone arrival times have uniform $O(s^2)$ errors on the scaled cap. The competing graphs keep their order except in three switching strips: a cone/top strip is a spatial shell of width $O(s)$, a horizon/top strip has longitudinal width $O(s)$, and for the cone/horizon strip, at fixed $X$, $|Y|^2$ lies in an interval of length $O(s)$ uniformly in $X,\alpha$, a transverse shell of volume $O(s^{\min(1,m/2)})$. The pointwise linearisation error is at most $Cs$ on each strip, so the scaled cap remainder is $O(s^{1+\min(1,m/2)})$ uniformly in $\alpha$. For $d=3$ the mean needs only the error integrated in $\alpha$, which is better: with $A_0=1+\alpha$ and $B_0=1+2X-\alpha$ the cone/horizon strip satisfies $\big||Y|^2-A_0B_0\big|\le Cs$, where $A_0\in[0,2]$, $|B_0|\le C'$ and $Y$ is one-dimensional. For fixed $A_0$ the admissible $Y$ span at most $C\sqrt{A_0+s}$, and for fixed $Y$ the allowed interval of $B_0$ has length at most $C\min(1,s/A_0)$; integrating in $A_0$, split at $A_0=s$, gives $O(s)$, and the change $(\alpha,X)\mapsto(A_0,B_0)$ has constant nonzero Jacobian. So the integrated first-variation error is $O(s^2)$ also in $d=3$, and the depth integral against the exponentially decaying void factor gives a normalised mean remainder $O(h^2)$ for all $d\ge3$.
+
+\paragraph{The coefficients and the lost direction.}
+For $i\in\{11,\parallel,\Theta\}$ let $G_i=(\psi_i-\phi_i\varphi)/\varphi'$. The identities for $W_1,W_2$ give
+\[
+ G=\frac{1-\alpha^2}{2}
+ \left(\alpha-\frac1{d+1},\; -\frac1{d+1},\;\frac1{d+2}\right).
+\]
+Integrating over the scaled depth of the anchor gives the coefficient of curvature $i$ in the first-order mean of $H_n$:
+\[
+ c_{i,n}=\frac{\Gamma(n+3/d)}{d\,\kappa^{3/d}n!}
+ \int_{-1}^1\left[(j_i-3\phi_i/d)\varphi^n+n(\psi_i-\phi_i\varphi)\varphi^{n-1}\right]\dd\alpha.
+\]
+The longitudinal element is $s\dd\alpha$, and the radial moments from the cap and the exponential are proportional to $\Gamma(n+3/d)$ and $\Gamma(n+1+3/d)$, whose ratio is $n+3/d$. All $G_i$ vanish at both endpoints, so integration by parts reduces the angular integrand to $\varphi^nR_i$ with
+\[
+ R=\left(-\frac{d+4}{2(d+1)}-\frac{\alpha}{d+1},\;
+          -\frac{2d+5}{2(d+1)}-\frac{(d+2)\alpha}{d+1},\;
+           \frac{(d+3)\alpha}{d+2}\right),
+\]
+and for every $\alpha$
+\[
+ R\cdot \big(-(2d+5),\,d+4,\,d+2\big)=0.
+\]
+All first-order means annihilate the same curvature direction. This holds for any deterministic thinning probability, which only changes the effective density.
+
+\paragraph{The rank is attained.}
+Let $I_n=\int\varphi^n\dd\alpha$ and $M_n=\int\alpha\varphi^n\dd\alpha/I_n$. The area coefficient is $a_n=\Gamma(n+2/d)I_n/(d\kappa^{2/d}n!)$. Dividing row $n$ by $\Gamma(n+3/d)I_n/n!$, the area and curvature columns span the sequences $\Gamma(n+2/d)/\Gamma(n+3/d)$, $1$ and $M_n$; the first and third entries of $R$ already span the constant and linear functions of $\alpha$. As $y\downarrow0$, $\varphi(-1+y)=1-c\,y^{d/2}(1+O(y))$ with $c>0$, and substituting $y=n^{-2/d}z$ in the numerator and denominator of $1+M_n$ gives $1+M_n\sim c'n^{-2/d}$ with $c'>0$, by dominated convergence using $\varphi(-1+y)^n\le e^{-c_0ny^{d/2}}$ near the endpoint. The gamma ratio is asymptotic to $n^{-1/d}$, which decays more slowly, so it is linearly independent of $1$ and $M_n$. This proves rank three for the area and curvature together. For $d=4$, Section~\ref{sec:jets} gives an explicit nonsingular minor. A separate numerical check evaluated the cap volumes directly, by integrating over cone depth and longitudinal sections, and the moving-boundary fluxes independently; at Legendre order $128$ the largest discrepancy from the integrated affine kernels over $n=1,2,3,4,7$ was $5.4\times10^{-7}$ in $d=3$, $3.3\times10^{-10}$ in $d=5$ and below $2\times10^{-13}$, at rounding level, in $d=6$.
+
+\section{Code, data and reproduction}\label{sec:repro}
+This appendix lists the supplementary files and what each one checks. Commands are given in the accompanying \texttt{README.md}.
+\begin{itemize}\raggedright
+\item \texttt{barton\_coefficients.py} (exact, SymPy): reproduces all nine printed constants of Barton et al.\ from their volume expansions without the tube density, and gives Table~\ref{tab:corr} with it; checks against the rows of Theorem~\ref{th:jets}.
+\item \texttt{schwarzschild\_check.py}: computes $K_{11}$, $K_\parallel$, $K$ on the slice $t^*=0$, the coefficients $c_1,c_2,c_3$ and the fits of Table~\ref{tab:bh}.
+\item \texttt{sphere4.cpp} and \texttt{analyse\_sphere.py}: the direct simulations of Section~\ref{sec:num}; \texttt{data/sphere\_R*.csv} and \texttt{data/hyper\_R*.csv} hold one row per realisation, reproducible from the fixed seeds and realisation counts.
+\item \texttt{curvature\_rank.py} and \texttt{independent\_conformal\_} \texttt{check.py}: the exact four-dimensional rows, determinant and null direction; \texttt{curvature\_dimensions.py}: the numerical check for $d=3,5,6$.
+\item \texttt{independent\_spherical\_check.py}, \texttt{recheck\_sphere.py}: the sevenfold identity and the slopes $\beta_n$ by exact lens volumes.
+\item \texttt{palm4.py}, \texttt{palm4\_matrix.py}: the cone-overlap integration of $S$; \texttt{sprinkle4.cpp}, \texttt{summarise4.py} and \texttt{data/counts4\_*.csv}: the planar sprinkling runs.
+\item \texttt{first4.py}, \texttt{first4\_three.py}: the first-response matrix $B$, $B_w$ and the variance constants of the $(\cX,\cY)$ estimators; \texttt{check\_thinning.py}: exact enumeration of all thinnings of an eight-point causal set against \eqref{eq:thincount}.
+\item \texttt{schwarzschild\_archive\_refit.py} and \texttt{data/schwarzschild\_*figure\_points.csv}: the figure reconstruction from the archived vector plots of \cite{archive} (identified by their SHA-256 hashes) and the published-weight refits.
+\end{itemize}
+Exact scripts exit with a nonzero status if a check fails. Floating-point quadratures and simulations report their own convergence or sampling errors; Poisson samples depend on the C++ standard library, and the archived data were generated with the stated compilers.
+
+\begin{thebibliography}{99}\small
+\bibitem{barton} C. Barton, A. Counsell, F. Dowker, D. S. W. Gould, G. Taylor and I. Jubb (2019). Horizon molecules in causal set theory. \emph{Physical Review D} 100, 126008. \url{https://doi.org/10.1103/PhysRevD.100.126008}. Equation numbers refer to \url{https://arxiv.org/abs/1909.08620v1}.
+\bibitem{homsak} V. Hom\v{s}ak and S. Veroni (2024). Boltzmannian state counting for black hole entropy in causal set theory. \emph{Physical Review D} 110, 026015. \url{https://doi.org/10.1103/PhysRevD.110.026015}. Equation numbers refer to \url{https://arxiv.org/abs/2404.11670}.
+\bibitem{archive} V. Hom\v{s}ak and S. Veroni. MSci\_Schwarzschild\_Causets (code, notebooks and figures accompanying \cite{homsak}), commit 72eebab99aa505c4a8ac0052c02713437684a0ee. \url{https://github.com/vidh2000/MSci_Schwarzschild_Causets}.
+\bibitem{dousorkin} D. Dou and R. D. Sorkin (2003). Black-hole entropy as causal links. \emph{Foundations of Physics} 33, 279--296. \url{https://doi.org/10.1023/A:1023781022519}.
+\bibitem{marr} S. K. Marr (2007). \emph{Black hole entropy from causal sets}. PhD thesis, Imperial College London. \url{http://hdl.handle.net/10044/1/11818}.
+\bibitem{dou2023} D. Dou (2024). On horizon molecules and entropy in causal sets. In \emph{Handbook of Quantum Gravity}, Springer, pp.~3053--3094. \url{https://doi.org/10.1007/978-981-99-7681-2_75}.
+\bibitem{surya} S. Surya (2019). The causal set approach to quantum gravity. \emph{Living Reviews in Relativity} 22, 5. \url{https://doi.org/10.1007/s41114-019-0023-1}.
+\bibitem{machet} L. Machet and J. Wang (2021). On the horizon entropy of a causal set. \emph{Classical and Quantum Gravity} 38, 085004. \url{https://doi.org/10.1088/1361-6382/abe957}.
+\bibitem{buck} M. Buck, F. Dowker, I. Jubb and S. Surya (2015). Boundary terms for causal sets. \emph{Classical and Quantum Gravity} 32, 205004. \url{https://doi.org/10.1088/0264-9381/32/20/205004}.
+\bibitem{moradi} H. Moradi, Y. K. Yazdi and M. Zilh\~ao (2025). Fluctuations and correlations in causal set theory. \emph{Classical and Quantum Gravity} 42, 045017. \url{https://doi.org/10.1088/1361-6382/adacd4}.
+\bibitem{jubb} I. Jubb (2017). The geometry of small causal cones. \emph{Classical and Quantum Gravity} 34, 094005. \url{https://doi.org/10.1088/1361-6382/aa68b7}.
+\bibitem{gibbons} G. W. Gibbons and S. N. Solodukhin (2007). The geometry of small causal diamonds. \emph{Physics Letters B} 649, 317--324. \url{https://doi.org/10.1016/j.physletb.2007.03.068}.
+\bibitem{khetrapal} S. Khetrapal and S. Surya (2013). Boundary term contribution to the volume of a small causal diamond. \emph{Classical and Quantum Gravity} 30, 065005. \url{https://doi.org/10.1088/0264-9381/30/6/065005}.
+\bibitem{florides} P. S. Florides and J. L. Synge (1971). Coordinate conditions in a Riemannian space for coordinates based on a subspace. \emph{Proceedings of the Royal Society of London A} 323, 1--10. \url{https://doi.org/10.1098/rspa.1971.0085}.
+\bibitem{bd} D. M. T. Benincasa and F. Dowker (2010). Scalar curvature of a causal set. \emph{Physical Review Letters} 104, 181301. \url{https://doi.org/10.1103/PhysRevLett.104.181301}.
+\bibitem{sorkinloc} R. D. Sorkin (2009). Does locality fail at intermediate length scales? In \emph{Approaches to Quantum Gravity}, Cambridge University Press, pp.~26--43. \url{https://doi.org/10.1017/CBO9780511575549.004}.
+\bibitem{yukich} J. E. Yukich (2015). Surface order scaling in stochastic geometry. \emph{Annals of Applied Probability} 25, 177--210. \url{https://doi.org/10.1214/13-AAP992}.
+\bibitem{lsy} R. Lachi\`eze-Rey, M. Schulte and J. E. Yukich (2019). Normal approximation for stabilizing functionals. \emph{Annals of Applied Probability} 29, 931--993. \url{https://doi.org/10.1214/18-AAP1405}.
+\bibitem{last} G. Last and M. D. Penrose (2011). Poisson process Fock space representation, chaos expansion and covariance inequalities. \emph{Probability Theory and Related Fields} 150, 663--690. \url{https://doi.org/10.1007/s00440-010-0288-5}. Theorem numbers refer to \url{https://arxiv.org/abs/0909.3205}.
+\bibitem{janson} S. Janson (1988). Normal convergence by higher semiinvariants with applications to sums of dependent random variables and random graphs. \emph{Annals of Probability} 16, 305--312. \url{https://doi.org/10.1214/aop/1176991903}.
+\end{thebibliography}
+\end{document}

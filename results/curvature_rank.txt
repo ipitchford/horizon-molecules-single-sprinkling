@@ -1,0 +1,11 @@
+Columns stripped respectively of positive factors Gamma(1/2)/(4*kappa^(1/2)) and Gamma(3/4)/(4*kappa^(3/4)) for each of the remaining three.
+Matrix([[2/5, -21/50, -21/50, -7/20], [3/14, -101/400, -81/400, -133/480], [83/572, -59/320, -107/832, -1897/8320], [773/7072, -166287/1131520, -6171/66560, -88165/452608]])
+Determinant = 0
+rank= 3
+Physical matrix:
+Matrix([[0.1732050808, -0.1242944197, -0.1242944197, -0.1035786831], [0.09278843612, -0.07472462137, -0.05992766664, -0.08199979077], [0.06283226269, -0.05456377055, -0.03805947490, -0.06747553634], [0.04733014968, -0.04349090092, -0.02743750229, -0.05764694895]])
+singular values, unnormalised units:
+[3.40171973e-01 3.94015408e-02 4.57105002e-04 5.91917977e-18]
+For every n>=1 the directional integrand is d/du(G*q**n), G= (13*u - 2)*(u**2 - 1)/2
+Rank-three minor = 307/11440000
+ALL CHECKS PASSED

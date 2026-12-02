@@ -1,0 +1,25 @@
+At r = 2M: K11 = 3*sqrt(2)/(16*M)  K_par = -sqrt(2)/(2*M)  K = -5*sqrt(2)/(16*M)
+n=1: corrected c_n = +0.3894498835   with Barton's printed b1,b2: -0.055636
+n=2: corrected c_n = +0.1599526307   with Barton's printed b1,b2: -0.044045
+n=3: corrected c_n = +0.0882235943   with Barton's printed b1,b2: -0.036243
+schwarzschild_figure_points.csv [plotted spread (authors' weights)] a0 = 0.173227 +- 0.001181, a1 = 0.38471 +- 0.17336, chi2 = 0.332 on 81 dof; with constant: a1 = 0.38021 +- 0.52778
+    fixed a1 = -0.05580: delta chi2 =     6.46 (a0 free),     0.68 (a0 and constant free)
+    fixed a1 = +0.00000: delta chi2 =     4.92 (a0 free),     0.52 (a0 and constant free)
+    fixed a1 = +0.38945: delta chi2 =     0.00 (a0 free),     0.00 (a0 and constant free)
+    fixed a1 = +0.80000: delta chi2 =     5.74 (a0 free),     0.63 (a0 and constant free)
+schwarzschild_figure_points.csv [spread/sqrt(200) (standard-error reading)] a0 = 0.173227 +- 0.000084, a1 = 0.38471 +- 0.01226, chi2 = 66.315 on 81 dof; with constant: a1 = 0.38021 +- 0.03732
+    fixed a1 = -0.05580: delta chi2 =  1291.32 (a0 free),   136.49 (a0 and constant free)
+    fixed a1 = +0.00000: delta chi2 =   984.89 (a0 free),   103.79 (a0 and constant free)
+    fixed a1 = +0.38945: delta chi2 =     0.15 (a0 free),     0.06 (a0 and constant free)
+    fixed a1 = +0.80000: delta chi2 =  1147.72 (a0 free),   126.53 (a0 and constant free)
+schwarzschild_6ell_figure_points.csv [plotted spread (authors' weights)] a0 = 0.173481 +- 0.005721, a1 = 0.35961 +- 0.42696, chi2 = 0.150 on 17 dof; with constant: a1 = 0.44877 +- 2.22107
+    fixed a1 = -0.05580: delta chi2 =     0.95 (a0 free),     0.05 (a0 and constant free)
+    fixed a1 = +0.00000: delta chi2 =     0.71 (a0 free),     0.04 (a0 and constant free)
+    fixed a1 = +0.38945: delta chi2 =     0.00 (a0 free),     0.00 (a0 and constant free)
+    fixed a1 = +0.80000: delta chi2 =     1.06 (a0 free),     0.03 (a0 and constant free)
+schwarzschild_6ell_figure_points.csv [spread/sqrt(100) (standard-error reading)] a0 = 0.173481 +- 0.000572, a1 = 0.35961 +- 0.04270, chi2 = 14.966 on 17 dof; with constant: a1 = 0.44877 +- 0.22211
+    fixed a1 = -0.05580: delta chi2 =    94.66 (a0 free),     5.16 (a0 and constant free)
+    fixed a1 = +0.00000: delta chi2 =    70.94 (a0 free),     4.08 (a0 and constant free)
+    fixed a1 = +0.38945: delta chi2 =     0.49 (a0 free),     0.07 (a0 and constant free)
+    fixed a1 = +0.80000: delta chi2 =   106.39 (a0 free),     2.50 (a0 and constant free)
+ALL EXACT CHECKS PASSED

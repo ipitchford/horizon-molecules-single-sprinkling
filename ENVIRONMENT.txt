@@ -1,0 +1,31 @@
+Release replay environment (2 December 2026, macOS arm64 host)
+Interpreter (printed inside the run, not assumed): uv-managed CPython 3.12.11, invoked from the package root as
+  uv run -q --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with sympy==1.14.0 python3 -I -B -O code/<script>.py
+with numpy 2.3.5, scipy 1.17.0, sympy 1.14.0 (also printed inside the run; pins in requirements.txt).
+schwarzschild_archive_refit.py needs only numpy (PyMuPDF only for its optional --extract mode, which regenerates the
+figure-point CSVs from the archived figures and is not part of the replay); figures.py needs matplotlib 3.10.0 and is not
+part of the replay comparison (the shipped figures are the approved ones).
+Working directory: the package root. Flags: -I -B -O for every script (checks are explicit and exit with status 1, never
+assert).
+Scripts replayed and compared: barton_coefficients, schwarzschild_check, curvature_rank, independent_conformal_check,
+independent_spherical_check, check_thinning, recheck_sphere, schwarzschild_archive_refit, first4_three, and
+analyse_sphere (flat slice on data/sphere_R*.csv; hyperboloid slice on data/hyper_R*.csv). Together they take under a
+minute on one CPU. Not rerun at release: the long quadratures palm4.py, palm4_matrix.py, first4.py and
+curvature_dimensions.py (archived outputs in results/, commands in README.md and in the headers of palm4*.py), summarise4.py
+(planar sprinkling summaries; floating point in the last digit), and the C++ simulations sphere4.cpp and sprinkle4.cpp
+(archived one-row-per-realisation data in data/; Poisson samples depend on the C++ standard library).
+GitHub CI: ubuntu-latest, actions/setup-python 3.12, pip install -r requirements.txt, OPENBLAS_NUM_THREADS=1. Job "exact"
+(every push): manifest; the eleven replayed outputs under -O in a fresh copy; comparison with results/; negative controls.
+Comparison policy (CI, README, this file and REPLAY_RECEIPT.md): tools/compare_outputs.py compares each regenerated output
+with results/ byte for byte first. Otherwise every token that is not a floating-point number is compared exactly
+(integers, exact rationals such as 307/11440000 and -21/50, symbolic expressions, labels, JSON keys and verdict lines);
+a printed float may differ by one unit in its last printed place (a rounding flip) or by a relative 1e-9 (absolute 1e-12
+near zero, which covers round-off quantities such as the zero singular value printed as about 5.6e-18); for the quadrature
+output first4_three.json the declared relative tolerance is 1e-8 (absolute 1e-12); the paper quotes its constants to at
+most eight significant digits and states quadrature convergence below 1e-11. No output prints interpreter, environment or
+timing fields, so none are excluded; results/interpreter.txt records the interpreter of the archived run and is not
+compared. The macOS release replay matched every compared file byte for byte.
+Negative controls (exact changes, each larger than any tolerance in use): barton_coefficients.py corrected n = 1 row
+-21/50 -> -20/50; curvature_rank.py rank-three minor 307/11440000 -> 306/11440000; and, in CI, a changed exact rational in
+curvature_rank.txt and a changed sixth significant digit of B_contrast_12 in first4_three.json, which the comparator must
+reject.

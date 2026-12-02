@@ -1,0 +1,363 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 2 December 2026 for 0.1.0-candidate from the dated searches and source reading of the internal AI-assisted review (December 2026), refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1, 6-9). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "Single labelled realisation suffices for the area: l^m Cov(H_i,H_j) -> A S_ij with S universal and positive definite, joint Gaussian limit, mean-square area estimate (d >= 3, regular spacelike cut, hypotheses H1-H2); in d = 4 sd of the H_1 area estimate about 2.60 l sqrt A",
+   "unit": "statement",
+   "paperLocation": "Theorem 1, Lemmas 1-4 (Sec 3); Sec 7",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar citations of Barton et al. 2019 (seven citing works) and of Homsak-Veroni 2024 (one); arXiv and web search; the Evidence Press corpus",
+     "query": "horizon molecules fluctuations; variance of horizon molecule counts; single sprinkling horizon area; causal set horizon entropy fluctuations; horizon molecules first-order constants correction"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: Barton et al. arXiv:1909.08620, Homsak-Veroni arXiv:2404.11670 and archive, Dou-Sorkin gr-qc/0302009, Dou arXiv:2307.04150, Machet-Wang arXiv:2012.06212, Buck et al. arXiv:1502.05388, Moradi-Yazdi-Zilhao arXiv:2407.03395",
+     "query": "Barton Secs. 4-6 (eqs. 4.10, 4.16-4.17, 4.22-4.30, 5.6-5.53, Sec. 6.1); Homsak-Veroni Secs. IV, VII and App. B, E (eqs. 32-40, B16-B17, E1); Dou Sec. 3, 5; Buck Sec. 3.4; Machet-Wang Sec. 4"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Yukich arXiv:1312.6595, Lachieze-Rey-Schulte-Yukich arXiv:1702.00726, Last-Penrose arXiv:0909.3205, Janson 1988 (Ann. Probab., read via an archived copy of the publisher PDF)",
+     "query": "surface-order LLN and CLT for stabilising functionals; Poisson chaos expansion and covariance identities; normal convergence from vanishing higher cumulants"
+    }
+   ],
+   "closestPriorWork": "Barton et al. 2019 (mean law; question in Sec. 6.1 left open); Yukich 2015 and Lachieze-Rey-Schulte-Yukich 2019 (general surface-order theory); Buck et al. 2015 (fluctuation scaling heuristic for a boundary term)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "a law of large numbers is expected from stabilisation theory and is credited; the covariance constants, their positivity for area-cancelling contrasts and the answer to the question of Barton et al. are new within the searches"
+  },
+  {
+   "claim": "In d = 4 any area-cancelling count contrast has noise of the order of its curvature signal; the thinned statistic has variance ~ A B_w/(rho h^4), B_w = 0.659255 for the two-count contrast, with a Gaussian limit, and is consistent when h -> 0 and rho h^4 -> infinity",
+   "unit": "statement",
+   "paperLocation": "Proposition 1, Theorem 2, Corollary 1, Proposition 2 (Sec 4)",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar citations of Barton et al. 2019 (seven citing works) and of Homsak-Veroni 2024 (one); arXiv and web search; the Evidence Press corpus",
+     "query": "horizon molecules fluctuations; variance of horizon molecule counts; single sprinkling horizon area; causal set horizon entropy fluctuations; horizon molecules first-order constants correction"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Sorkin gr-qc/0703099; Benincasa-Dowker arXiv:1001.2725; arXiv and web search",
+     "query": "intermediate length scale smoothing of causal set observables; thinning average causal set; nonlocality scale"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Yukich arXiv:1312.6595, Lachieze-Rey-Schulte-Yukich arXiv:1702.00726, Last-Penrose arXiv:0909.3205, Janson 1988 (Ann. Probab., read via an archived copy of the publisher PDF)",
+     "query": "surface-order LLN and CLT for stabilising functionals; Poisson chaos expansion and covariance identities; normal convergence from vanishing higher cumulants"
+    }
+   ],
+   "closestPriorWork": "Sorkin 2009 and Benincasa-Dowker 2010 (smoothing with a second length scale for other observables); Barton et al. 2019 (proposed contrast)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "smoothing is Sorkin's idea and is credited; the noise order and the consistent estimator for horizon molecules are new within the searches"
+  },
+  {
+   "claim": "The first-order means determine exactly two integrated combinations of K11, K_par and Theta in every d >= 3, missing the direction (-13, 8, 6) in d = 4",
+   "unit": "statement",
+   "paperLocation": "Theorems 3 and 4 (Sec 5, Appendix A)",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar citations of Barton et al. 2019 (seven citing works) and of Homsak-Veroni 2024 (one); arXiv and web search; the Evidence Press corpus",
+     "query": "horizon molecules fluctuations; variance of horizon molecule counts; single sprinkling horizon area; causal set horizon entropy fluctuations; horizon molecules first-order constants correction"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: Barton et al. arXiv:1909.08620, Homsak-Veroni arXiv:2404.11670 and archive, Dou-Sorkin gr-qc/0302009, Dou arXiv:2307.04150, Machet-Wang arXiv:2012.06212, Buck et al. arXiv:1502.05388, Moradi-Yazdi-Zilhao arXiv:2407.03395",
+     "query": "Barton Secs. 4-6 (eqs. 4.10, 4.16-4.17, 4.22-4.30, 5.6-5.53, Sec. 6.1); Homsak-Veroni Secs. IV, VII and App. B, E (eqs. 32-40, B16-B17, E1); Dou Sec. 3, 5; Buck Sec. 3.4; Machet-Wang Sec. 4"
+    }
+   ],
+   "closestPriorWork": "Barton et al. 2019 (three first-order coefficients per count)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no rank statement found"
+  },
+  {
+   "claim": "The published first-order constants omit the tube density of the normal planes (lost at the coordinate replacement before eq. 4.22 of Barton et al.); restoring it multiplies the null-expansion coefficient by seven and changes the extrinsic-curvature coefficients; Schwarzschild link coefficient +0.38945 instead of -0.0558",
+   "unit": "statement",
+   "paperLocation": "Sec 6, Table 1; Sec 8",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar citations of Barton et al. 2019 (seven citing works) and of Homsak-Veroni 2024 (one); arXiv and web search; the Evidence Press corpus",
+     "query": "horizon molecules fluctuations; variance of horizon molecule counts; single sprinkling horizon area; causal set horizon entropy fluctuations; horizon molecules first-order constants correction"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: Barton et al. arXiv:1909.08620, Homsak-Veroni arXiv:2404.11670 and archive, Dou-Sorkin gr-qc/0302009, Dou arXiv:2307.04150, Machet-Wang arXiv:2012.06212, Buck et al. arXiv:1502.05388, Moradi-Yazdi-Zilhao arXiv:2407.03395",
+     "query": "Barton Secs. 4-6 (eqs. 4.10, 4.16-4.17, 4.22-4.30, 5.6-5.53, Sec. 6.1); Homsak-Veroni Secs. IV, VII and App. B, E (eqs. 32-40, B16-B17, E1); Dou Sec. 3, 5; Buck Sec. 3.4; Machet-Wang Sec. 4"
+    }
+   ],
+   "closestPriorWork": "Barton et al. 2019 (the constants corrected); Homsak-Veroni 2024 (the sign discrepancy; an unpublished dynamical-horizon discrepancy they mention)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no published correction found; all nine printed constants are reproduced when the factor is dropped"
+  },
+  {
+   "claim": "Method: exact Mecke covariance of the counts from overlapping light cones, a variance lower bound for positivity, a cumulant central limit theorem; first-chaos (insertion) analysis of the thinned count; integration of the anchors over the true tubular neighbourhood of the cut with density 1 + (curvature) x (distance), checked on an exact spherical example",
+   "unit": "method",
+   "paperLocation": "Secs 3, 4 and 6",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Yukich arXiv:1312.6595, Lachieze-Rey-Schulte-Yukich arXiv:1702.00726, Last-Penrose arXiv:0909.3205, Janson 1988 (Ann. Probab., read via an archived copy of the publisher PDF)",
+     "query": "surface-order LLN and CLT for stabilising functionals; Poisson chaos expansion and covariance identities; normal convergence from vanishing higher cumulants"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: Barton et al. arXiv:1909.08620, Homsak-Veroni arXiv:2404.11670 and archive, Dou-Sorkin gr-qc/0302009, Dou arXiv:2307.04150, Machet-Wang arXiv:2012.06212, Buck et al. arXiv:1502.05388, Moradi-Yazdi-Zilhao arXiv:2407.03395",
+     "query": "Barton Secs. 4-6 (eqs. 4.10, 4.16-4.17, 4.22-4.30, 5.6-5.53, Sec. 6.1); Homsak-Veroni Secs. IV, VII and App. B, E (eqs. 32-40, B16-B17, E1); Dou Sec. 3, 5; Buck Sec. 3.4; Machet-Wang Sec. 4"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Sorkin gr-qc/0703099; Benincasa-Dowker arXiv:1001.2725; arXiv and web search",
+     "query": "intermediate length scale smoothing of causal set observables; thinning average causal set; nonlocality scale"
+    }
+   ],
+   "closestPriorWork": "Last-Penrose 2011 (chaos expansion); Janson 1988 (cumulant CLT); Florides-Synge 1971 (coordinates based on a subspace)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the probabilistic tools are classical and credited; their use for horizon molecules and the tube-density computation are new within the searches"
+  },
+  {
+   "claim": "Direct Poisson simulations at an expanding null sphere in 4D Minkowski space on a flat and a hyperboloid slice, testing the first-order slopes and the smoothed statistic",
+   "unit": "object",
+   "paperLocation": "Sec 7",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar citations of Barton et al. 2019 (seven citing works) and of Homsak-Veroni 2024 (one); arXiv and web search; the Evidence Press corpus",
+     "query": "horizon molecules fluctuations; variance of horizon molecule counts; single sprinkling horizon area; causal set horizon entropy fluctuations; horizon molecules first-order constants correction"
+    }
+   ],
+   "closestPriorWork": "Homsak-Veroni 2024 (Schwarzschild simulations of Links)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "new simulations; flat spacetime only"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Barton, C., Counsell, A., Dowker, F., Gould, D. S. W., Taylor, G. and Jubb, I., Phys. Rev. D 100 (2019) 126008",
+   "usedFor": "molecule definition, mean law, first-order framework and constants, open question",
+   "readWhat": "arXiv:1909.08620v1 in full; Secs. 4-6",
+   "evidenceLocator": "https://doi.org/10.1103/PhysRevD.100.126008",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Homsak, V. and Veroni, S., Phys. Rev. D 110 (2024) 026015",
+   "usedFor": "Schwarzschild simulations, fitted coefficient, discrepancy; archived figures",
+   "readWhat": "arXiv:2404.11670 in full; eqs. 32-40, B16-B17, E1; archive commit 72eebab figures (SHA-256 recorded)",
+   "evidenceLocator": "https://doi.org/10.1103/PhysRevD.110.026015",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Last, G. and Penrose, M. D., Probab. Theory Relat. Fields 150 (2011) 663-690",
+   "usedFor": "chaos expansion and variance identity",
+   "readWhat": "arXiv:0909.3205 v1; Theorems 1.1-1.5 and proof outlines",
+   "evidenceLocator": "https://doi.org/10.1007/s00440-010-0288-5",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Janson, S., Ann. Probab. 16 (1988) 305-312",
+   "usedFor": "normal convergence from vanishing cumulants",
+   "readWhat": "whole paper (archived publisher copy); Theorems 1-2, Lemmas 3-4",
+   "evidenceLocator": "https://doi.org/10.1214/aop/1176991903",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Machet, L. and Wang, J., Class. Quantum Grav. 38 (2021) 085004",
+   "usedFor": "null-slice nonlocality (out of scope)",
+   "readWhat": "arXiv:2012.06212 v2; Secs. 1-4, 6",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/abe957",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Buck, M., Dowker, F., Jubb, I. and Surya, S., Class. Quantum Grav. 32 (2015) 205004",
+   "usedFor": "fluctuation scaling of a boundary term",
+   "readWhat": "arXiv:1502.05388 v2; Secs. 3.4, 5",
+   "evidenceLocator": "https://doi.org/10.1088/0264-9381/32/20/205004",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Yukich, J. E., Ann. Appl. Probab. 25 (2015) 177-210",
+   "usedFor": "surface-order laws",
+   "readWhat": "arXiv:1312.6595 v2; abstract and Sec. 1",
+   "evidenceLocator": "https://doi.org/10.1214/13-AAP992",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Lachieze-Rey, R., Schulte, M. and Yukich, J. E., Ann. Appl. Probab. 29 (2019) 931-993",
+   "usedFor": "normal approximation for stabilising functionals",
+   "readWhat": "arXiv:1702.00726; abstract and Sec. 1",
+   "evidenceLocator": "https://doi.org/10.1214/18-AAP1405",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Benincasa, D. M. T. and Dowker, F., Phys. Rev. Lett. 104 (2010) 181301",
+   "usedFor": "smoothing scale",
+   "readWhat": "arXiv:1001.2725 in full",
+   "evidenceLocator": "https://doi.org/10.1103/PhysRevLett.104.181301",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Moradi, H., Yazdi, Y. K. and Zilhao, M., Class. Quantum Grav. 42 (2025) 045017",
+   "usedFor": "fluctuation tools for other quantities",
+   "readWhat": "arXiv:2407.03395 v2; abstract, contents, introduction",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/adacd4",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Dou, D. and Sorkin, R. D., Found. Phys. 33 (2003) 279-296",
+   "usedFor": "link counting",
+   "readWhat": "arXiv:gr-qc/0302009",
+   "evidenceLocator": "https://doi.org/10.1023/A:1023781022519",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Dou, D., in Handbook of Quantum Gravity (Springer 2024) 3053-3094",
+   "usedFor": "review of horizon-molecule proposals",
+   "readWhat": "arXiv:2307.04150; Secs. 3, 5",
+   "evidenceLocator": "https://doi.org/10.1007/978-981-99-7681-2_75",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Sorkin, R. D., Does locality fail at intermediate length scales? (2009)",
+   "usedFor": "smoothing with a second length scale",
+   "readWhat": "arXiv:gr-qc/0703099; section on damping the fluctuations",
+   "evidenceLocator": "https://doi.org/10.1017/CBO9780511575549.004",
+   "date": "2026-12-02"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Known horizon and slice labels are assumed",
+   "closingQuestion": "Can a horizon be located in an unlabelled causal set?",
+   "triedOrSearched": "stated in the abstract and Sec 9; it is the setting of the question of Barton et al.",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "different and harder problem; stated in Sec 9",
+   "whyNotClosedNow": "different and harder problem; stated in Sec 9"
+  },
+  {
+   "limitation": "Spacelike slices, regular cuts, regulated past only",
+   "closingQuestion": "Do the results extend to null slices, creases and an unregulated past?",
+   "triedOrSearched": "Machet-Wang read: nonlocal contributions on null slices; stated as not covered",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "outside the hypotheses; stated in Sec 9",
+   "whyNotClosedNow": "outside the hypotheses; stated in Sec 9"
+  },
+  {
+   "limitation": "Kinematical: Poisson sprinklings of a fixed geometry; no entropy derivation",
+   "closingQuestion": "Does the area law give black-hole entropy?",
+   "triedOrSearched": "no; stated in Sec 9",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs a physical ensemble and a state-entropy relation; stated in Sec 9",
+   "whyNotClosedNow": "needs a physical ensemble and a state-entropy relation; stated in Sec 9"
+  },
+  {
+   "limitation": "The curvature estimator needs large sizes in practice",
+   "closingQuestion": "How large must a simulation be to separate the two curvature combinations?",
+   "triedOrSearched": "variance constants 1330 and 2205, correlation 0.97 (first4_three.py); about ten discreteness lengths of smoothing",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Schwarzschild comparison is retrospective and uses figure-reconstructed means",
+   "closingQuestion": "Would a prospective Schwarzschild simulation of H_2 and H_3 confirm +0.15995 and +0.08822?",
+   "triedOrSearched": "predictions stated; Schwarzschild causal relations far more expensive than flat; individual sprinklings of Homsak-Veroni are not public",
+   "estimatedCost": "days of compute",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "out of the revision budget; predictions recorded for a future test",
+   "whyNotClosedNow": "out of the revision budget; predictions recorded for a future test"
+  },
+  {
+   "limitation": "Curved-slice smoothed fits for n = 2, 3 show a 1.2-3.5 standard-error tension",
+   "closingQuestion": "What causes the residual offset?",
+   "triedOrSearched": "containment-checked rerun with counts fixed before analysis; a quadratic-term fit does not remove it; reported as it stands",
+   "estimatedCost": "days of compute",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "source not identified; reported in Sec 7",
+   "whyNotClosedNow": "source not identified; reported in Sec 7"
+  },
+  {
+   "limitation": "Flat-slice runs stopped early after interim fits were inspected",
+   "closingQuestion": "Could optional stopping bias the flat-slice fits?",
+   "triedOrSearched": "disclosed in Sec 7 and README; the files hold complete rows; agreement within 1.2 s.e. and exclusion of the published constants by >= 23 s.e. leave large margins",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Planar simulation S_12 about 2.3 standard errors above the integral",
+   "closingQuestion": "Is the cone-overlap integral right?",
+   "triedOrSearched": "post-hoc run labelled; a reviewer's separate Monte Carlo agrees with the integral; integral treated as reference",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Check of hypothesis (H1) given as a sketch",
+   "closingQuestion": "Is (H1) fully verified for general horizons?",
+   "triedOrSearched": "labelled as a sketch in Sec 2; the Schwarzschild slab is covered by (H2a), the full exterior is not covered by (H2b)",
+   "estimatedCost": "days",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated as a sketch with its scope",
+   "whyNotClosedNow": "stated as a sketch with its scope"
+  },
+  {
+   "limitation": "Scripts must fail under python -O",
+   "closingQuestion": "Do the checks survive optimisation?",
+   "triedOrSearched": "explicit checks with exit status 1; two sabotaged copies exit 1 under -O (replay and CI)",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature search of limited scope",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "citation searches of Barton et al. and Homsak-Veroni, arXiv and web searches, every load-bearing source read",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only within the searches",
+   "whyNotClosedNow": "priority claimed only within the searches"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review panel, Codex (gpt-6-astra) and the lead",
+  "date": "2026-12-02",
+  "proposals": [
+   "all three corrected coefficients",
+   "direct simulations at an expanding null sphere",
+   "demonstration of the smoothed estimator",
+   "X/Y variance constants",
+   "prospective Schwarzschild H_2/H_3 simulation",
+   "Berry-Esseen rates",
+   "general-d corrected constants"
+  ],
+  "actions": [
+   "done: Sec 6 and Table 1, barton_coefficients.py",
+   "done: Sec 7, sphere4.cpp and analyse_sphere.py",
+   "done: Sec 7",
+   "done: Sec 5, first4_three.py",
+   "scoped, not attempted (compute)",
+   "not attempted",
+   "not attempted"
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+  16 scaled drift = [-0.20232588 -0.15911642], Richardson drift = [-0.20715737 -0.16399958]
+  32 scaled drift = [-0.20474162 -0.161558  ], Richardson drift = [-0.20715737 -0.16399958]
+  64 scaled drift = [-0.20594949 -0.16277879], Richardson drift = [-0.20715737 -0.16399958]
+ 128 scaled drift = [-0.20655343 -0.16338919], Richardson drift = [-0.20715737 -0.16399958]
+ 256 scaled drift = [-0.2068554  -0.16369438], Richardson drift = [-0.20715737 -0.16399958]
+ 512 scaled drift = [-0.20700638 -0.16384698], Richardson drift = [-0.20715737 -0.16399958]
+1024 scaled drift = [-0.20708187 -0.16392328], Richardson drift = [-0.20715737 -0.16399958]
+2048 scaled drift = [-0.20711962 -0.16396143], Richardson drift = [-0.20715737 -0.16399958]

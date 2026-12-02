@@ -1,0 +1,12 @@
+Conformal jets of total and far-side cone volumes, stripping kappa*s**5
+alpha full = -4/5  far = -(u - 1)**4*(2*u + 3)/20
+normalised rows n=1,...,4: [-49/25, -727/600, -1867/2080, -408463/565760]
+beta full = 4*u  far = -(u - 1)**4*(u + 2)/4
+normalised rows n=1,...,4: [-7/10, -133/240, -1897/4160, -88165/226304]
+normal slice K11, full and far 2*(5*u**2 + 1)/5 (u - 1)**4*(u + 4)/20
+all-n integrated identity for alpha boundary primitive G: u*(u - 1)*(u + 1)/2
+all-n integrated identity for beta boundary primitive G: -(u - 1)*(u + 1)/2
+all-n integrated identity for normal boundary primitive G: 0
+Direct geometric test matrix, rows n=1..4; cols alpha,beta,normal gamma:
+Matrix([[-49/25, -7/10, -21/50], [-727/600, -133/240, -101/400], [-1867/2080, -1897/4160, -59/320], [-408463/565760, -88165/226304, -166287/1131520]])
+ALL CHECKS PASSED

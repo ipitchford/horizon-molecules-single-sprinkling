@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Horizon area and curvature from one sprinkled causal set"
+abstract: "Unrefereed research candidate. One random causal set measures a horizon's area; curvature needs smoothing; and the published first-order constants need a missing area factor. For a regular spacelike cut of a causal horizon in dimension d >= 3, given the causal order and the side labels of each event, horizon-molecule counts estimate the area in mean square, with an area-law covariance given by a universal positive-definite matrix and a joint Gaussian limit; in four dimensions the area estimate from single links has standard deviation about 2.60 l sqrt(A). In four dimensions the raw curvature contrast keeps a random error as large as its signal; the average over random thinnings of the same causal set has variance asymptotic to 0.659 A/(rho h^4) and recovers the integrated curvature consistently. The first-order means determine exactly two of three curvature combinations in every dimension. The published first-order constants omit the change of tangential area along the normals to the cut; restoring it multiplies the null-expansion coefficient by seven and gives the Schwarzschild link coefficient +0.38945, against the simulation fit 0.4 +- 0.2 and the value -0.0558 from the published constants."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-02"
+doi: "10.5281/zenodo.24752581"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24752581"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24752580"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/horizon-molecules-single-sprinkling"
+url: "https://evidencepress.org/releases/horizon-molecules-single-sprinkling/"
+license: CC0-1.0
+keywords:
+  - causal sets
+  - horizon molecules
+  - black-hole entropy
+  - Poisson sprinkling
+  - central limit theorem
+preferred-citation:
+  type: article
+  title: "Horizon area and curvature from one sprinkled causal set"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24752581"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

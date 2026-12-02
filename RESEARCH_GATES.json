@@ -260,7 +260,7 @@
   {
    "limitation": "The curvature estimator needs large sizes in practice",
    "closingQuestion": "How large must a simulation be to separate the two curvature combinations?",
-   "triedOrSearched": "variance constants 1330 and 2205, correlation 0.97 (first4_three.py); about ten discreteness lengths of smoothing",
+   "triedOrSearched": "variance constants 1330 and 2205, correlation 0.97 (first4_three.py), against 0.659 for the two-count contrast; Sec 5 states that at moderate densities only that contrast is accurately determined",
    "estimatedCost": "none",
    "cheap": true,
    "decision": "CLOSED",

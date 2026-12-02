@@ -60,8 +60,9 @@ average of H_n over independent p-thinnings (density lambda = p rho, smoothing l
 - Scope: Poisson sprinklings of a fixed spacetime; a spacelike slice; a regular cut; known horizon and slice labels. Not
   covered: locating a horizon in an unlabelled causal set, null slices (Machet-Wang), creases, an unregulated infinite past,
   dynamical causal-set ensembles, and any derivation of black-hole entropy.
-- Practice: the curvature estimator needs large sizes; separating the two combinations needs smoothing lengths of about
-  ten discreteness lengths.
+- Practice: the curvature estimator needs large sizes; the two combinations separate only asymptotically (variance
+  constants 1330 and 2205 against 0.659 for the two-count contrast; at moderate densities only that contrast is
+  accurately determined).
 - The Schwarzschild comparison is retrospective and uses means read from archived figures (individual sprinklings are not
   public); the new simulations test the constants in flat spacetime; the curved-slice smoothed fits for n = 2, 3 show an
   unexplained 1.2-3.5 standard-error tension.

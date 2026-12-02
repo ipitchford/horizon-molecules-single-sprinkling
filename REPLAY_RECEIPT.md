@@ -1,4 +1,8 @@
-# Replay receipt (release 0.1.0-candidate, 2 December 2026)
+# Replay receipt (release 0.1.0-candidate, 2 December 2026; reused for 0.1.1-candidate)
+
+Version 0.1.1-candidate changes only manuscript text (one sentence, a dated correction note and the version line), its
+PDF and the release records. Its code, data, results and figures are byte-identical to 0.1.0-candidate (checked by hash at
+release), so the replay below applies to them unchanged and was not repeated.
 
 Replayed by the Evidence Press publication agent from a fresh copy of the approved candidate (before the DOI line was
 added to the title page; code, data and results are byte-identical to the shipped files), working directory = package

@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.0",
- "provenance": "Compiled 2 December 2026 for 0.1.0-candidate from the dated searches and source reading of the internal AI-assisted review (December 2026), refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1, 6-9). It records scrutiny performed, not historical priority.",
+ "provenance": "Compiled 2 December 2026 for 0.1.0-candidate from the dated searches and source reading of the internal AI-assisted review (December 2026), refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1, 6-9). It records scrutiny performed, not historical priority. Version 0.1.1-candidate (2 December 2026) corrects one sentence of Section 4 (the smoothed contrast has about p/27, not 1/(27p), of the variance of the raw contrast on one random thinning); no claim, proof, number or code changed.",
  "contributionMap": [
   {
    "claim": "Single labelled realisation suffices for the area: l^m Cov(H_i,H_j) -> A S_ij with S universal and positive definite, joint Gaussian limit, mean-square area estimate (d >= 3, regular spacelike cut, hypotheses H1-H2); in d = 4 sd of the H_1 area estimate about 2.60 l sqrt A",

@@ -2,8 +2,20 @@
 
 Read `manuscript.pdf` first.
 
-DOI: [10.5281/zenodo.24752581](https://doi.org/10.5281/zenodo.24752581) (this version, 0.1.0-candidate; all versions:
+DOI: [10.5281/zenodo.24759406](https://doi.org/10.5281/zenodo.24759406) (this version, 0.1.1-candidate; all versions:
 [10.5281/zenodo.24752580](https://doi.org/10.5281/zenodo.24752580)). Code: https://github.com/ipitchford/horizon-molecules-single-sprinkling.
+
+## Correction (version 0.1.1-candidate, 2 December 2026)
+
+Version 0.1.0-candidate ([10.5281/zenodo.24752581](https://doi.org/10.5281/zenodo.24752581), tag `v0.1.0-candidate`, archived
+unchanged) said, in Section 4 after Corollary 1, that in four dimensions the variance of the smoothed contrast is "about
+1/(27p)" of the variance of the raw contrast computed on a single random thinning. The correct factor is about p/27. One
+random thinning is a Poisson sprinkling of density lambda = p rho, so the raw contrast computed on it has variance
+Var_lambda(F) ~ h^-m A w^T S w, while Theorem 2 gives p h^-m A B_w for the smoothed statistic; the ratio is
+p B_w/(w^T S w), about p/27, since B_w = 0.659 and w^T S w = 17.52. Version 0.1.1-candidate corrects that sentence and adds
+a dated correction note to the paper (after the AI-use statement). No theorem, proof, constant, numerical result or code
+depends on the sentence. Code, data, results and figures are byte-identical to 0.1.0-candidate; only the manuscript
+(this sentence, the note and the version line), its PDF and the release records changed.
 
 ## What this is about
 

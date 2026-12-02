@@ -16,7 +16,7 @@
 \newcommand{\cX}{\mathcal X}\newcommand{\cY}{\mathcal Y}
 \title{Horizon area and curvature from one sprinkled causal set}
 \author{Anonymous}
-\date{December 2026\\[1mm]{\small DOI 10.5281/zenodo.24752581}}
+\date{December 2026\\[1mm]{\small Version 0.1.1-candidate, DOI 10.5281/zenodo.24759406}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -216,7 +216,7 @@ In particular the smoothed curvature contrast $h^{m-1}U_{p,\rho}$ has variance a
 \begin{corollary}\label{cor:twosided}
 For every $p\in(0,1]$, $p\,\mathcal V_1(\lambda)\le\Var(U_{p,\rho})\le p\Var_\lambda(F)$, where $F=\sum w_nH_n$ and $\Var_\lambda$ is the variance at density $\lambda$.
 \end{corollary}
-The upper bound is what one random thinning would give; averaging over all thinnings does better. In $d=4$, for the two-count contrast, the variance of the smoothed contrast is asymptotically $pAB_w$ with $B_w\approx0.659$, about $1/27$ of the upper bound $pAw^\top Sw$ ($w^\top Sw\approx17.52$), and about $1/(27p)$ of the variance of the raw contrast computed on a single random thinning. Proposition~\ref{prop:chaos} below proves Theorem~\ref{th:thin} and Corollary~\ref{cor:twosided}.
+The upper bound is what one random thinning would give; averaging over all thinnings does better. In $d=4$, for the two-count contrast, the variance of the smoothed contrast is asymptotically $pAB_w$ with $B_w\approx0.659$, about $1/27$ of the upper bound $pAw^\top Sw$ ($w^\top Sw\approx17.52$), and about $p/27$ of the variance of the raw contrast computed on a single random thinning. Proposition~\ref{prop:chaos} below proves Theorem~\ref{th:thin} and Corollary~\ref{cor:twosided}.
 
 \paragraph{Consistency and rate.}
 By \eqref{eq:meanexp} at density $\lambda$, $\E h^{m-1}U_{p,\rho}=C_w+O(h)$ when $\sum w_na_n=0$. Together with Theorem~\ref{th:thin}, $h^{m-1}U_{p,\rho}\to C_w$ in mean square whenever $h\to0$ and $\rho h^4\to\infty$ in fixed units: for $d\le4$ the second condition forces $p\to0$ and Theorem~\ref{th:thin} applies, while for $d\ge5$ the upper bound of Corollary~\ref{cor:twosided} suffices. In particular the physical dimension $d=4$ admits consistent recovery of the integrated curvature from one labelled realisation. For a fixed reference length $L_0$ put $Q=\rho L_0^d$. The choice $h=L_0Q^{-1/6}$ balances the squared bias bound against the variance and gives mean squared error $O(Q^{-1/3})$ for fixed geometry and $3\le d<6$; this is an achievable rate, not a proven optimum. In $d=4$, $h=L_0Q^{-\vartheta}$ with $1/6<\vartheta<1/4$ makes the $O(h)$ bias smaller than the standard deviation, which still tends to zero, and \eqref{eq:thinclt} then permits confidence statements centred at $C_w$.
@@ -506,6 +506,9 @@ The answer to the single-realisation question of Barton et al.\ is affirmative f
 
 \paragraph{AI use.}
 This manuscript, its proofs and its code were produced with substantial assistance from AI systems. Checks were made by independent recomputation (exact symbolic calculations, separate quadratures and direct simulations) and by AI-assisted adversarial review; it has not been refereed.
+
+\paragraph{Correction note (2 December 2026, version 0.1.1-candidate).}
+Version 0.1.0-candidate (DOI 10.5281/zenodo.24752581) said, in the paragraph after Corollary~\ref{cor:twosided}, that in $d=4$ the variance of the smoothed contrast is about $1/(27p)$ of the variance of the raw contrast computed on a single random thinning. The correct factor is about $p/27$. One random thinning is a Poisson sprinkling of density $\lambda$, so the raw contrast computed on it has variance $\Var_\lambda(F)\sim h^{-m}Aw^\top Sw$, while Theorem~\ref{th:thin} gives $p\,h^{-m}AB_w$ for the smoothed statistic; the ratio is $pB_w/(w^\top Sw)\approx p/27$, since $B_w\approx0.659$ and $w^\top Sw\approx17.52$. That sentence is corrected in this version. No theorem, proof, constant, numerical result or code depends on it; apart from this note and the version line on the title page, the paper is unchanged.
 
 \appendix
 \section{First-order curvature information in every dimension}\label{sec:rank}

@@ -1,4 +1,4 @@
-# AI index: Horizon area and curvature from one sprinkled causal set (v0.1.0-candidate)
+# AI index: Horizon area and curvature from one sprinkled causal set (v0.1.1-candidate)
 
 Machine-oriented map of claims, evidence and limits. Human readers should start with [README.md](README.md) ("What this
 is about") and the paper [manuscript.pdf](manuscript.pdf) (source [manuscript.tex](manuscript.tex); Section 1 states the
@@ -6,8 +6,11 @@ problem, why one realisation matters, what was known, what is new and a roadmap;
 observable and the hypotheses; Sections 3-5 prove the results; Section 6 derives the correction to the published
 constants; Section 7 reports numerical checks and simulations; Section 8 the Schwarzschild comparison; Section 9 the
 scope and the AI-use statement; Appendix A the all-dimension rank theorem; Appendix B the code and data). Figures:
-[molecule.pdf](molecule.pdf) (Figure 1), [schwarzschild.pdf](schwarzschild.pdf) (Figure 2). DOI 10.5281/zenodo.24752581
+[molecule.pdf](molecule.pdf) (Figure 1), [schwarzschild.pdf](schwarzschild.pdf) (Figure 2). DOI 10.5281/zenodo.24759406
 (concept 10.5281/zenodo.24752580).
+Correction (0.1.1-candidate, 2 December 2026): the sentence after Corollary 1 now says the smoothed contrast has about
+p/27 (not 1/(27p)) of the variance of the raw contrast on one random thinning; no theorem, number or code depends on it
+(README.md, "Correction"; the paper's correction note). 0.1.0-candidate (DOI 10.5281/zenodo.24752581) is archived unchanged.
 Status: unrefereed candidate; internal AI-assisted review (Claude review panel; Codex gpt-6-astra adversarial review and
 audits), exact, numerical and simulation checks and clean replays only.
 
